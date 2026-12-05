@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Thiết Kế 3D Sân Pickleball Cầu Bôn — Khuôn Viên Quân Đội</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas" aria-label="Mô hình 3D Sân Pickleball Khuôn Viên Quân Đội Cầu Bôn"></canvas>
+
+  <!-- Top Military Compound Header -->
+  <header class="hud-top">
+    <div class="brand-card">
+      <div class="star-badge" aria-hidden="true">★</div>
+      <div>
+        <h1 id="project-title">SÂN PICKLEBALL CẦU BÔN — MẶT BẰNG THỰC TẾ ĐƠN VỊ</h1>
+        <p class="club-meta">
+          <span>01 Sân USAPA (02 ghế mái che) · Chòi nghỉ 7.6×5.0m · Vườn rau · 02 Nhà đơn vị</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <button type="button" id="toggle-specs-btn" class="olive-btn">Bảng thông số</button>
+    </div>
+  </header>
+
+  <!-- Hint -->
+  <div id="scene-hint" class="scene-hint">
+    Chạm vào <strong>Mặt sân</strong>, <strong>Chòi nước</strong> hoặc <strong>Vườn tăng gia</strong> để xem quy cách · Xoay 360°
+  </div>
+
+  <!-- Bottom Control Dock -->
+  <nav class="hud-dock" aria-label="Điều khiển góc nhìn và hiển thị kỹ thuật">
+    <div class="dock-group" role="group" aria-label="Góc nhìn">
+      <button type="button" class="chip active" data-cam="overview">Theo ảnh mặt bằng</button>
+      <button type="button" class="chip" data-cam="court">Cận sân &amp; Ghế</button>
+      <button type="button" class="chip" data-cam="gazebo">Chòi nghỉ</button>
+      <button type="button" class="chip" data-cam="garden">Vườn rau</button>
+      <button type="button" class="chip" data-cam="top">Mặt bằng 2D</button>
+    </div>
+
+    <div class="dock-divider"></div>
+
+    <div class="dock-group" role="group" aria-label="Lớp kỹ thuật">
+      <button type="button" id="toggle-dims" class="chip active" aria-pressed="true">Kích thước 3D</button>
+      <button type="button" id="toggle-roof" class="chip" aria-pressed="false">Mái che</button>
+      <button type="button" id="toggle-lighting" class="chip" aria-pressed="false">Ban ngày</button>
+      <div class="swatch-group" aria-label="Màu sơn mặt sân">
+        <button type="button" class="swatch active" data-theme="military" title="Xanh Quân Đội & Xanh Dương" style="--c1:#2d5a3c;--c2:#1d56a6"></button>
+        <button type="button" class="swatch" data-theme="proBlue" title="Pro US Open Blue" style="--c1:#16325c;--c2:#1f8a86"></button>
+        <button type="button" class="swatch" data-theme="terracotta" title="Đỏ Gạch & Xanh Rêu" style="--c1:#2e5339;--c2:#b85d3b"></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Technical Specification Drawer -->
+  <aside id="spec-drawer" class="spec-drawer" aria-label="Bảng thông số thiết kế">
+    <div class="drawer-header">
+      <div>
+        <span id="zone-tag" class="zone-tag">HẠNG MỤC CHÍNH · CHUẨN QUỐC TẾ USAPA</span>
+        <h2 id="zone-title">01 Sân Pickleball &amp; Phụ Trợ</h2>
+      </div>
+      <button type="button" id="close-specs" class="icon-close" aria-label="Thu gọn bảng">✕</button>
+    </div>
+
+    <div class="zone-tabs" role="tablist">
+      <button type="button" class="zone-tab active" data-zone="court">1. Sân &amp; Ghế che</button>
+      <button type="button" class="zone-tab" data-zone="gazebo">2. Chòi nghỉ</button>
+      <button type="button" class="zone-tab" data-zone="garden">3. Vườn &amp; Đơn vị</button>
+    </div>
+
+    <div id="spec-list" class="spec-list"></div>
+
+    <div class="spec-footer">
+      <div class="note-box" id="zone-note"></div>
+      <button type="button" id="copy-specs-btn" class="ghost-btn full-w">Sao chép bảng thông số</button>
+    </div>
+  </aside>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
