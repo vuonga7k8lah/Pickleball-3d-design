@@ -61,7 +61,8 @@ html, body {
 .quick-actions,
 .hud-dock,
 .spec-drawer,
-.scene-hint {
+.scene-hint,
+.fpv-hud {
   pointer-events: auto;
 }
 
@@ -252,6 +253,94 @@ html, body {
   border-color: var(--gold);
   transform: scale(1.14);
 }
+
+/* First-Person View (FPV) Controls */
+.fpv-hud[hidden] {
+  display: none !important;
+}
+
+.fpv-hud {
+  position: fixed;
+  left: 16px;
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 58px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.fpv-spots,
+.fpv-pad {
+  pointer-events: auto;
+}
+
+.fpv-spots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.fpv-spot {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fpv-spot.active {
+  background: rgba(245, 196, 56, 0.2);
+  color: var(--gold);
+  border-color: rgba(245, 196, 56, 0.5);
+}
+
+.fpv-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 40px);
+  grid-template-rows: repeat(2, 40px);
+  gap: 5px;
+  padding: 7px;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pad-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.pad-btn:active,
+.pad-btn.pressed {
+  background: var(--gold);
+  color: #171203;
+}
+
+.pad-btn.up { grid-column: 2; grid-row: 1; }
+.pad-btn.left { grid-column: 1; grid-row: 2; }
+.pad-btn.down { grid-column: 2; grid-row: 2; }
+.pad-btn.right { grid-column: 3; grid-row: 2; }
 
 /* Technical Spec Drawer */
 .spec-drawer {
@@ -467,5 +556,24 @@ html, body {
 
   .spec-drawer.open {
     transform: translateY(0);
+  }
+
+  .fpv-hud {
+    left: 10px;
+    right: 10px;
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 54px);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .fpv-spots {
+    max-width: calc(100vw - 165px);
+  }
+
+  .fpv-pad {
+    grid-template-columns: repeat(3, 36px);
+    grid-template-rows: repeat(2, 36px);
+    padding: 5px;
   }
 }

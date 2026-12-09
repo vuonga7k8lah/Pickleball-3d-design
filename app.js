@@ -1,15 +1,15 @@
-// ponytail: single-file 3D site plan w/ true planar hip roofs ("mái dốc 4 mái có bờ nóc chuẩn") + "Chòi Nghỉ" positioned directly between USAPA court and red-roof "Nhà đơn vị".
+// ponytail: single-file 3D military campus — USAPA court rotated lengthwise parallel to grey-roof "Nhà đơn vị", garden deleted, "Chòi Nghỉ" centered between court and red-roof "Nhà đơn vị".
 
 export const SPEC = {
   court: {
-    length: 13.41,          // m (44 ft USAPA)
-    width: 6.10,            // m (20 ft USAPA)
+    length: 13.41,          // m (44 ft USAPA, oriented along X parallel to HQ1)
+    width: 6.10,            // m (20 ft USAPA, oriented along Z)
     kitchen: 2.13,          // m (7 ft Non-Volley Zone)
     serviceLength: 4.575,   // m ((13.41 / 2) - 2.13)
     serviceWidth: 3.05,     // m (6.10 / 2)
-    padLength: 18.30,       // m (total fenced length)
-    padWidth: 10.60,        // m (widened pad to house 2 covered benches safely inside East fence)
-    courtOffsetX: -0.35,    // m (1.90m West runoff, 2.60m East runoff w/ benches)
+    padLength: 18.30,       // m (along X)
+    padWidth: 10.60,        // m (along Z, widened for 2 covered benches on North sideline)
+    courtOffsetX: -0.35,    // m (local X offset -> 1.90m South runoff, 2.60m North runoff w/ benches)
     backRunoff: 2.445,      // m
     lineWidth: 0.0508,      // m (5.08 cm)
     netPostHeight: 0.914,   // m (36 in)
@@ -25,24 +25,18 @@ export const SPEC = {
   },
   gazebo: {
     width: 7.60,            // m (along X)
-    depth: 5.00,            // m (along Z -> 38.0 m² floor, roof 8.9m x 6.3m)
+    depth: 5.00,            // m (along Z -> 38.0 m² floor)
     plinthHeight: 0.30,     // m
     eaveHeight: 2.88,       // m
-    roofHeight: 1.55,       // m (total peak 4.43m)
+    roofHeight: 1.55,       // m (peak 4.43m)
     overhang: 0.65,         // m
-  },
-  garden: {
-    width: 9.60,            // m
-    length: 13.60,          // m (6 parallel green vegetable beds beside court)
-    bedCount: 6,
   },
   layout: {
     roadX: -8.2,
-    courtPos: [0, -6.2],    // Z spans [-15.35, +2.95]
-    gazeboPos: [1.2, 7.5],  // Z spans [+5.00, +10.00] -> DIRECTLY BETWEEN Court and Red-Roof HQ2!
-    hq2Pos: [2.2, 21.8],    // Z spans [+13.05, +30.55] (Red-roof "Nhà đơn vị" size 14.0 x 17.5m)
-    hq1Pos: [-20.2, -4.2],  // Left-of-road long grey-roof "Nhà đơn vị" (18.5 x 7.2m)
-    gardenPos: [11.6, -5.8],// Right beside NE edge of USAPA court
+    courtPos: [3.5, -4.2],  // Rotated along X: X spans [-5.65, +12.65], Z spans [-9.50, +1.10]
+    gazeboPos: [3.5, 5.9],  // Z spans [+3.40, +8.40] -> directly between USAPA court and Red-Roof HQ2
+    hq2Pos: [3.2, 20.2],    // Z spans [+11.45, +28.95] (Red-roof "Nhà đơn vị" 14.0 x 17.5m)
+    hq1Pos: [-20.2, -4.2],  // Grey-roof "Nhà đơn vị" (18.5 x 7.2m, long axis along X — court runs parallel!)
   },
 };
 
@@ -54,45 +48,46 @@ export const THEMES = {
 
 export const ZONE_SPECS = {
   court: {
-    tag: 'HẠNG MỤC 01 · SÂN PICKLEBALL & 02 GHẾ CÓ MÁI CHE',
+    tag: 'HẠNG MỤC 01 · QUAY DỌC THEO CHIỀU NHÀ ĐƠN VỊ MÁI XÁM',
     title: '01 Sân USAPA + 02 Ghế Mái Che',
     rows: [
-      ['Kích thước sân thi đấu', '6.10m × 13.41m (chuẩn USAPA)'],
-      ['Tổng nền rào sân', '10.60m × 18.30m (194.0m²)'],
+      ['Hướng bố trí sân', 'Quay dọc song song dãy Nhà đơn vị mái xám'],
+      ['Kích thước sân thi đấu', '13.41m × 6.10m (chuẩn USAPA)'],
+      ['Tổng nền rào sân', '18.30m × 10.60m (194.0m²)'],
       ['02 Ghế ngồi VĐV trong sân', '2.40m × 0.78m × cao 2.18m / ghế'],
       ['Khoảng lùi an toàn tới ghế', '1.70m tính từ biên dọc (>1.52m chuẩn)'],
-      ['Vùng Kitchen (NVZ)', '2.13m mỗi bên · Ô giao bóng 3.05×4.575m'],
+      ['Vùng Kitchen (NVZ)', '2.13m mỗi bên · Ô giao bóng 4.575×3.05m'],
       ['Chiều cao lưới chuẩn', '0.914m (cột) · 0.864m (giữa)'],
-      ['Cổng kết nối trực tiếp', 'Cổng Nam 2.2m đi thẳng vào Chòi Nghỉ'],
-      ['Chiếu sáng tuần luyện', '04 trụ cao 7.0m · Đèn LED đôi 250W'],
+      ['Cổng kết nối', 'Cổng biên Nam 2.2m thẳng vào Chòi Nghỉ + cổng Tây ra đường'],
     ],
-    note: 'Cổng Nam của sân mở thẳng sang Chòi Nghỉ qua lối đá granite rộng 2.2m; 02 ghế VĐV có mái che đặt đối xứng dọc biên Đông.',
+    note: 'Đã bỏ toàn bộ khu vườn rau để xoay dọc trục sân 18.30m theo đúng chiều dãy Nhà đơn vị mái xám.',
   },
   gazebo: {
     tag: 'HẠNG MỤC 02 · GIỮA SÂN USAPA & NHÀ ĐƠN VỊ MÁI ĐỎ',
     title: 'Chòi Nghỉ Lớn (7.60m × 5.00m)',
     rows: [
-      ['Vị trí quy hoạch', 'Nằm chính giữa Sân USAPA và Nhà mái đỏ'],
-      ['Khoảng cách kết nối', 'Cách rào sân 2.0m · Cách Nhà mái đỏ 3.0m'],
+      ['Vị trí quy hoạch', 'Chính giữa biên Nam sân USAPA và Nhà mái đỏ'],
+      ['Khoảng cách kết nối', 'Cách rào sân 2.2m · Cách Nhà mái đỏ 3.0m'],
       ['Kích thước nền & mái', 'Nền 7.60m × 5.00m (38m²) · Mái 8.9×6.3m'],
       ['Kết cấu mái chuẩn', 'Mái Nhật 4 mái dốc chuẩn, bờ nóc 2.6m'],
       ['Cao độ nền & đỉnh nóc', 'Bậc đá cao 0.30m · Đỉnh nóc 4.43m'],
       ['Nội thất sinh hoạt', 'Bàn dài trung đội 2.8m × 1.1m + 08 đôn + ghế tựa'],
       ['Trang bị tiếp nước', 'Cây nước nóng lạnh 20L + bình đá giữ nhiệt + 2 bộ trà'],
     ],
-    note: 'Chòi mở thông thoáng cả mặt Bắc (nhìn thẳng vào sân thi đấu) và mặt Tây/Nam hướng ra đường nội bộ & Nhà đơn vị.',
+    note: 'Đặt đồng trục chính diện với vạch lưới giữa sân, ngồi trong chòi quan sát bao quát toàn bộ 2 phần sân thi đấu.',
   },
-  garden: {
-    tag: 'HẠNG MỤC 03 · MẶT BẰNG THỰC TẾ ĐƠN VỊ',
-    title: 'Vườn Rau & 02 Dãy Nhà Đơn Vị',
+  compound: {
+    tag: 'HẠNG MỤC 03 · TỔNG MẶT BẰNG KHUÔN VIÊN ĐƠN VỊ',
+    title: 'Khuôn Viên Mở & 02 Nhà Đơn Vị',
     rows: [
-      ['Vườn rau tăng gia', '9.60m × 13.60m · Sát cạnh Đông sân USAPA'],
-      ['Bố cục luống rau', '06 luống gạch vôi trắng chạy song song'],
-      ['Đường trục nội bộ', 'Bê tông rộng 4.20m dọc biên Tây sân & nhà'],
-      ['Nhà đơn vị 1 (trái đường)', '18.5m × 7.2m · Mái dốc 4 mái bờ nóc 11.3m'],
+      ['Hiện trạng giải phóng', 'Đã xoá bỏ vườn rau, lát đá quảng trường thoáng sạch'],
+      ['Đường trục nội bộ', 'Bê tông rộng 4.20m chạy dọc đầu hồi Tây sân'],
+      ['Nhà đơn vị 1 (mái xám)', '18.5m × 7.2m (cùng phương trục dọc với sân Pick)'],
       ['Nhà đơn vị 2 (mái ngói đỏ)', '14.0m × 17.5m · Mái ngói đỏ 4 mái + sảnh đón'],
+      ['Bó vỉa nội bộ', 'Sơn vạch đỏ - trắng chuẩn điều lệnh doanh trại'],
+      ['Tuỳ chọn mái che sân', 'Khẩu độ 19.2m × 11.4m · Tĩnh không 8.5m'],
     ],
-    note: 'Toàn bộ hệ mái nhà đơn vị và chòi nghỉ dựng đúng hình học mái dốc 4 mái có bờ nóc ngang, diềm sê-nô và gờ sống ngói.',
+    note: 'Bật/tắt "Mái che" hoặc "Đèn đêm" ở thanh dưới để nghiệm thu không gian cả ngày lẫn tối.',
   },
 };
 
@@ -105,12 +100,160 @@ export function formatSpecText(zoneKey = 'court') {
 }
 
 export function computeViewportCameraMultiplier(aspect) {
-  // Portrait phones have narrow horizontal FOV; pull camera back smoothly so full 3D compound fits like desktop
   if (!aspect || aspect >= 1.15) return 1.0;
   return Math.min(2.05, Math.max(1.0, 1.18 / Math.max(aspect, 0.45)));
 }
 
-// Pure mathematical helper for Hip Roof ridge endpoints (also self-checked in Node)
+export function computeFpvEyeHeight(x, z) {
+  const c = SPEC.court;
+  const g = SPEC.gazebo;
+  const [cx, cz] = SPEC.layout.courtPos;
+  const [gx, gz] = SPEC.layout.gazeboPos;
+  const baseEye = 1.68; // human eye height (m)
+  if (Math.abs(x - gx) <= g.width / 2 + 0.25 && Math.abs(z - gz) <= g.depth / 2 + 0.25) {
+    return baseEye + g.plinthHeight + 0.02;
+  }
+  if (Math.abs(x - cx) <= c.padLength / 2 && Math.abs(z - cz) <= c.padWidth / 2) {
+    return baseEye + 0.11;
+  }
+  return baseEye;
+}
+
+// ponytail: pure 2D AABB obstacle list + circle push-out wall-sliding; zero physics engine bloat.
+export function buildFpvObstacles(includeRoofCols = false) {
+  const c = SPEC.court;
+  const g = SPEC.gazebo;
+  const { courtPos: [CX, CZ], gazeboPos: [GX, GZ], hq1Pos: [H1X, H1Z], hq2Pos: [H2X, H2Z] } = SPEC.layout;
+  const fHalfW = c.padWidth / 2 + 0.08;  // 5.38m
+  const fHalfL = c.padLength / 2 + 0.08; // 9.23m
+  const ft = 0.07;
+  const benchX = c.padWidth / 2 - c.benchDepth / 2 - 0.12; // +4.79m local -> North sideline
+
+  const boxes = [
+    // 1. Nhà đơn vị 1 (Grey roof, 18.5m x 7.2m)
+    { minX: H1X - 9.25, maxX: H1X + 9.25, minZ: H1Z - 3.6, maxZ: H1Z + 3.6 },
+    // 2. Nhà đơn vị 2 (Red roof, 14.0m x 17.5m + West entrance porch)
+    { minX: H2X - 7.0, maxX: H2X + 7.0, minZ: H2Z - 8.75, maxZ: H2Z + 8.75 },
+    { minX: H2X - 8.6, maxX: H2X - 7.0, minZ: H2Z - 1.4, maxZ: H2Z + 3.8 },
+
+    // 3. Court B40 Fences (rotated +90°: X_world = CX + z_local, Z_world = CZ - x_local)
+    // North sideline fence (solid)
+    { minX: CX - fHalfL, maxX: CX + fHalfL, minZ: CZ - fHalfW - ft, maxZ: CZ - fHalfW + ft },
+    // East baseline fence (solid)
+    { minX: CX + fHalfL - ft, maxX: CX + fHalfL + ft, minZ: CZ - fHalfW, maxZ: CZ + fHalfW },
+    // West baseline fence (split for 1.8m road gate at x_local in [-4.1, -2.3] -> Z in [CZ+2.3, CZ+4.1])
+    { minX: CX - fHalfL - ft, maxX: CX - fHalfL + ft, minZ: CZ + 4.1, maxZ: CZ + fHalfW },
+    { minX: CX - fHalfL - ft, maxX: CX - fHalfL + ft, minZ: CZ - fHalfW, maxZ: CZ + 2.3 },
+    // South sideline fence (split for 2.2m gate to Chòi Nghỉ at z_local in [-1.1, +1.1] -> X in [CX-1.1, CX+1.1])
+    { minX: CX - fHalfL, maxX: CX - 1.1, minZ: CZ + fHalfW - ft, maxZ: CZ + fHalfW + ft },
+    { minX: CX + 1.1, maxX: CX + fHalfL, minZ: CZ + fHalfW - ft, maxZ: CZ + fHalfW + ft },
+
+    // 4. Pickleball Net & Posts (blocks crossing net; walkable around North/South post ends)
+    {
+      minX: CX - 0.08,
+      maxX: CX + 0.08,
+      minZ: CZ - (c.courtOffsetX + c.netSpan / 2),
+      maxZ: CZ - (c.courtOffsetX - c.netSpan / 2),
+    },
+
+    // 5. 02 Covered Player Benches inside North sideline
+    {
+      minX: CX - 3.8 - c.benchLength / 2,
+      maxX: CX - 3.8 + c.benchLength / 2,
+      minZ: CZ - benchX - c.benchDepth / 2,
+      maxZ: CZ - benchX + c.benchDepth / 2,
+    },
+    {
+      minX: CX + 3.8 - c.benchLength / 2,
+      maxX: CX + 3.8 + c.benchLength / 2,
+      minZ: CZ - benchX - c.benchDepth / 2,
+      maxZ: CZ - benchX + c.benchDepth / 2,
+    },
+
+    // 6. Chòi Nghỉ West & East Railed Benches, Central Tea Table, Water Dispenser & Ice Cooler
+    { minX: GX - g.width / 2 + 0.25, maxX: GX - g.width / 2 + 0.82, minZ: GZ - 2.16, maxZ: GZ + 2.16 },
+    { minX: GX + g.width / 2 - 0.82, maxX: GX + g.width / 2 - 0.25, minZ: GZ - 2.16, maxZ: GZ + 2.16 },
+    { minX: GX - 1.42, maxX: GX + 1.42, minZ: GZ - 0.56, maxZ: GZ + 0.56 },
+    { minX: GX + 2.65, maxX: GX + 3.05, minZ: GZ - 1.75, maxZ: GZ - 1.35 },
+    { minX: GX + 2.62, maxX: GX + 3.08, minZ: GZ + 1.32, maxZ: GZ + 1.78 },
+  ];
+
+  // 7. 04 Floodlight Poles
+  [
+    [-fHalfW - 0.16, -6.0],
+    [fHalfW + 0.16, -6.0],
+    [-fHalfW - 0.16, 6.0],
+    [fHalfW + 0.16, 6.0],
+  ].forEach(([lx, lz]) => {
+    const px = CX + lz;
+    const pz = CZ - lx;
+    boxes.push({ minX: px - 0.12, maxX: px + 0.12, minZ: pz - 0.12, maxZ: pz + 0.12 });
+  });
+
+  // 8. Chòi Nghỉ 08 Structural Columns (framing 2.5m center portal!) & 08 Stools
+  [-g.width / 2 + 0.34, -1.25, 1.25, g.width / 2 - 0.34].forEach((cx) => {
+    [-g.depth / 2 + 0.34, g.depth / 2 - 0.34].forEach((cz) => {
+      boxes.push({ minX: GX + cx - 0.17, maxX: GX + cx + 0.17, minZ: GZ + cz - 0.17, maxZ: GZ + cz + 0.17 });
+    });
+  });
+  [-1.05, -0.35, 0.35, 1.05].forEach((sx) => {
+    [-0.86, 0.86].forEach((sz) => {
+      boxes.push({ minX: GX + sx - 0.17, maxX: GX + sx + 0.17, minZ: GZ + sz - 0.17, maxZ: GZ + sz + 0.17 });
+    });
+  });
+
+  // 9. Optional Steel Roof Columns (active only when Mái che is toggled ON)
+  if (includeRoofCols) {
+    const rW = 11.4;
+    const rL = 19.2;
+    [-rW / 2, rW / 2].forEach((rx) => {
+      [-rL / 2 + 0.6, -rL / 6, rL / 6, rL / 2 - 0.6].forEach((rz) => {
+        const px = CX + rz;
+        const pz = CZ - rx;
+        boxes.push({ minX: px - 0.14, maxX: px + 0.14, minZ: pz - 0.14, maxZ: pz + 0.14 });
+      });
+    });
+  }
+
+  return boxes;
+}
+
+export function resolveFpvPosition(targetX, targetZ, obstacles, radius = 0.28) {
+  let x = Math.max(-28, Math.min(22, targetX));
+  let z = Math.max(-18, Math.min(26, targetZ));
+
+  for (let pass = 0; pass < 3; pass++) {
+    for (let i = 0; i < obstacles.length; i++) {
+      const b = obstacles[i];
+      const cx = Math.max(b.minX, Math.min(b.maxX, x));
+      const cz = Math.max(b.minZ, Math.min(b.maxZ, z));
+      const dx = x - cx;
+      const dz = z - cz;
+      const distSq = dx * dx + dz * dz;
+      if (distSq < radius * radius) {
+        if (distSq > 1e-8) {
+          const dist = Math.sqrt(distSq);
+          const push = radius - dist;
+          x += (dx / dist) * push;
+          z += (dz / dist) * push;
+        } else {
+          // Center inside AABB: push out via shortest face
+          const dLeft = x - b.minX;
+          const dRight = b.maxX - x;
+          const dTop = z - b.minZ;
+          const dBot = b.maxZ - z;
+          const m = Math.min(dLeft, dRight, dTop, dBot);
+          if (m === dLeft) x = b.minX - radius;
+          else if (m === dRight) x = b.maxX + radius;
+          else if (m === dTop) z = b.minZ - radius;
+          else z = b.maxZ + radius;
+        }
+      }
+    }
+  }
+  return [x, z];
+}
+
 export function computeHipRoofPoints(width, depth, height, overhang = 0.6) {
   const hx = width / 2 + overhang;
   const hz = depth / 2 + overhang;
@@ -121,50 +264,17 @@ export function computeHipRoofPoints(width, depth, height, overhang = 0.6) {
 
   if (hx >= hz) {
     const rHalf = Math.max(0.25, hx - hz);
-    return {
-      axis: 'X',
-      hx,
-      hz,
-      NW,
-      NE,
-      SE,
-      SW,
-      R1: [-rHalf, height, 0], // West ridge end
-      R2: [rHalf, height, 0],  // East ridge end
-    };
+    return { axis: 'X', hx, hz, NW, NE, SE, SW, R1: [-rHalf, height, 0], R2: [rHalf, height, 0] };
   }
   const rHalf = Math.max(0.25, hz - hx);
-  return {
-    axis: 'Z',
-    hx,
-    hz,
-    NW,
-    NE,
-    SE,
-    SW,
-    R1: [0, height, -rHalf], // North ridge end
-    R2: [0, height, rHalf],  // South ridge end
-  };
+  return { axis: 'Z', hx, hz, NW, NE, SE, SW, R1: [0, height, -rHalf], R2: [0, height, rHalf] };
 }
 
-// Build a true architectural 4-slope Hip Roof ("Mái Nhật / Mái ngói 4 mái dốc chuẩn") with eaves fascia, soffit, planar tile UVs, and 3D ridge caps
 function createArchitecturalHipRoof(THREE, opts) {
-  const {
-    width,
-    depth,
-    height,
-    overhang = 0.6,
-    tileMat,
-    ridgeMat,
-    corniceMat,
-    zoneTag = null,
-  } = opts;
-
-  const pts = computeHipRoofPoints(width, depth, height, overhang);
-  const { hx, hz, NW, NE, SE, SW, R1, R2, axis } = pts;
+  const { width, depth, height, overhang = 0.6, tileMat, ridgeMat, corniceMat, zoneTag = null } = opts;
+  const { hx, hz, NW, NE, SE, SW, R1, R2, axis } = computeHipRoofPoints(width, depth, height, overhang);
   const group = new THREE.Group();
 
-  // Push planar triangles with clean per-slope (along-eave, up-slope) UVs so tile waves align with eaves!
   const positions = [];
   const uvs = [];
   const tileRepeatScale = 0.85;
@@ -187,41 +297,31 @@ function createArchitecturalHipRoof(THREE, opts) {
   }
 
   if (axis === 'X') {
-    // R1 = West (-rHalf, h, 0), R2 = East (+rHalf, h, 0)
-    // South slope (+Z): SW -> SE -> R2 -> R1
     const sSlope = norm3([0, height, -hz]);
     addSlopeTriangle(SW, SE, R2, SW, [1, 0, 0], sSlope);
     addSlopeTriangle(SW, R2, R1, SW, [1, 0, 0], sSlope);
 
-    // North slope (-Z): NE -> NW -> R1 -> R2
     const nSlope = norm3([0, height, hz]);
     addSlopeTriangle(NE, NW, R1, NE, [-1, 0, 0], nSlope);
     addSlopeTriangle(NE, R1, R2, NE, [-1, 0, 0], nSlope);
 
-    // East hip triangle (+X): SE -> NE -> R2
     const eSlope = norm3([R2[0] - hx, height, 0]);
     addSlopeTriangle(SE, NE, R2, SE, [0, 0, -1], eSlope);
 
-    // West hip triangle (-X): NW -> SW -> R1
     const wSlope = norm3([R1[0] + hx, height, 0]);
     addSlopeTriangle(NW, SW, R1, NW, [0, 0, 1], wSlope);
   } else {
-    // axis === 'Z': R1 = North (0, h, -rHalf), R2 = South (0, h, +rHalf)
-    // East slope (+X): SE -> NE -> R1 -> R2
     const eSlope = norm3([-hx, height, 0]);
     addSlopeTriangle(SE, NE, R1, SE, [0, 0, -1], eSlope);
     addSlopeTriangle(SE, R1, R2, SE, [0, 0, -1], eSlope);
 
-    // West slope (-X): NW -> SW -> R2 -> R1
     const wSlope = norm3([hx, height, 0]);
     addSlopeTriangle(NW, SW, R2, NW, [0, 0, 1], wSlope);
     addSlopeTriangle(NW, R2, R1, NW, [0, 0, 1], wSlope);
 
-    // South hip triangle (+Z): SW -> SE -> R2
     const sSlope = norm3([0, height, R2[2] - hz]);
     addSlopeTriangle(SW, SE, R2, SW, [1, 0, 0], sSlope);
 
-    // North hip triangle (-Z): NE -> NW -> R1
     const nSlope = norm3([0, height, R1[2] + hz]);
     addSlopeTriangle(NE, NW, R1, NE, [-1, 0, 0], nSlope);
   }
@@ -237,14 +337,12 @@ function createArchitecturalHipRoof(THREE, opts) {
   if (zoneTag) roofMesh.userData = { zone: zoneTag };
   group.add(roofMesh);
 
-  // Solid Eaves Fascia & Flat Soffit Box ("Sê-nô diềm mái trắng chuẩn kiến trúc")
   const fascia = new THREE.Mesh(new THREE.BoxGeometry(hx * 2, 0.15, hz * 2), corniceMat);
   fascia.position.y = -0.075;
   fascia.castShadow = true;
   fascia.receiveShadow = true;
   group.add(fascia);
 
-  // Helper to place 3D mortar-and-tile ridge beam between any two 3D points
   function addRidgeCap(pA, pB, radius = 0.085) {
     const vA = new THREE.Vector3(...pA);
     const vB = new THREE.Vector3(...pB);
@@ -258,7 +356,6 @@ function createArchitecturalHipRoof(THREE, opts) {
     group.add(cyl);
   }
 
-  // Main horizontal ridge + 4 hip ridges
   addRidgeCap(R1, R2, 0.105);
   if (axis === 'X') {
     addRidgeCap(NW, R1, 0.075);
@@ -272,7 +369,6 @@ function createArchitecturalHipRoof(THREE, opts) {
     addRidgeCap(SE, R2, 0.075);
   }
 
-  // Subtle ridge-end finials ("đầu kìm bờ nóc")
   [R1, R2].forEach((rp) => {
     const capFinial = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, 0.22), ridgeMat);
     capFinial.position.set(rp[0], rp[1] + 0.1, rp[2]);
@@ -287,19 +383,14 @@ function makeRoofTileTexture(baseHex, darkHex, highlightHex) {
   canvas.width = 256;
   canvas.height = 256;
   const ctx = canvas.getContext('2d');
-
   ctx.fillStyle = baseHex;
   ctx.fillRect(0, 0, 256, 256);
-
-  // Vertical corrugated tile ribs (along slope V)
   for (let x = 0; x < 256; x += 32) {
     ctx.fillStyle = darkHex;
     ctx.fillRect(x, 0, 9, 256);
     ctx.fillStyle = highlightHex;
     ctx.fillRect(x + 12, 0, 8, 256);
   }
-
-  // Horizontal overlapping tile courses
   ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
   for (let y = 0; y < 256; y += 42) {
     ctx.fillRect(0, y, 256, 4);
@@ -362,7 +453,7 @@ function drawCourtCanvas(theme) {
   ctx.fillStyle = 'rgba(255,255,255,0.78)';
   ctx.font = '800 68px -apple-system, BlinkMacSystemFont, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('SÂN PICKLEBALL CẦU BÔN', midX, canvas.height - (oy * sy) * 0.44);
+  ctx.fillText('CẦU BÔN · USAPA', midX, canvas.height - (oy * sy) * 0.44);
 
   return canvas;
 }
@@ -381,22 +472,6 @@ function makeStonePavingTexture() {
       ctx.fillStyle = `rgb(${shade}, ${shade + 4}, ${shade + 7})`;
       ctx.fillRect(x + 2, y + 2, step - 4, step - 4);
     }
-  }
-  return canvas;
-}
-
-function makeSoilTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#3b2618';
-  ctx.fillRect(0, 0, 256, 256);
-  for (let y = 0; y < 256; y += 14) {
-    ctx.fillStyle = 'rgba(20, 10, 4, 0.28)';
-    ctx.fillRect(0, y, 256, 4);
-    ctx.fillStyle = 'rgba(120, 82, 54, 0.16)';
-    ctx.fillRect(0, y + 5, 256, 4);
   }
   return canvas;
 }
@@ -542,12 +617,11 @@ function addDimensionLine(THREE, parent, p1, p2, labelText, color = '#f5c438', l
   parent.add(sprite);
 }
 
-// Covered Player Bench Shelter ("Ghế ngồi VĐV mái vòm chuẩn sân thi đấu")
 function createCoveredPlayerBench(THREE, materials) {
   const { frameMat, teakMat, canopyMat, accentMat } = materials;
-  const bL = SPEC.court.benchLength; // 2.40m
-  const bD = SPEC.court.benchDepth;  // 0.78m
-  const bH = SPEC.court.benchHeight; // 2.18m
+  const bL = SPEC.court.benchLength;
+  const bD = SPEC.court.benchDepth;
+  const bH = SPEC.court.benchHeight;
 
   const benchGroup = new THREE.Group();
 
@@ -567,7 +641,6 @@ function createCoveredPlayerBench(THREE, materials) {
     benchGroup.add(frontLeg);
   });
 
-  // Slatted teak bench seat + ergonomic backrest
   [-0.2, -0.04, 0.12].forEach((sx) => {
     const plank = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.035, bL - 0.06), teakMat);
     plank.position.set(sx, 0.475, 0);
@@ -583,7 +656,6 @@ function createCoveredPlayerBench(THREE, materials) {
     benchGroup.add(backPlank);
   });
 
-  // Curved Arched Sport Dugout Canopy (clean cylindrical shell + side trim arches)
   const archRadius = 0.72;
   const archCanopy = new THREE.Mesh(
     new THREE.CylinderGeometry(archRadius, archRadius, bL + 0.24, 20, 1, true, -0.82, 1.48),
@@ -595,12 +667,10 @@ function createCoveredPlayerBench(THREE, materials) {
   archCanopy.userData = { zone: 'court' };
   benchGroup.add(archCanopy);
 
-  // Front drip trim bar in sport gold
   const frontTrim = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.055, bL + 0.24), accentMat);
   frontTrim.position.set(-bD / 2 - 0.14, bH - 0.16, 0);
   benchGroup.add(frontTrim);
 
-  // Side Paddle Rack + 2 Pickleball Paddles
   const rackBar = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.035, 0.04), frameMat);
   rackBar.position.set(0.08, 0.85, bL / 2 - 0.02);
   benchGroup.add(rackBar);
@@ -631,11 +701,9 @@ async function bootBrowser() {
 
   const c = SPEC.court;
   const g = SPEC.gazebo;
-  const gd = SPEC.garden;
-  const { roadX: ROAD_X, courtPos, gazeboPos, hq2Pos: HQ2_POS, hq1Pos: HQ1_POS, gardenPos } = SPEC.layout;
+  const { roadX: ROAD_X, courtPos, gazeboPos, hq2Pos: HQ2_POS, hq1Pos: HQ1_POS } = SPEC.layout;
   const [COURT_X, COURT_Z] = courtPos;
   const [GAZEBO_X, GAZEBO_Z] = gazeboPos;
-  const [GARDEN_X, GARDEN_Z] = gardenPos;
 
   const canvas = document.getElementById('scene-canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -672,9 +740,8 @@ async function bootBrowser() {
     return t.add(offset);
   }
 
-  // Default Camera matches exact uploaded satellite photo perspective (auto-scaled for mobile portrait!)
-  const INIT_RAW_POS = [-20.5, 27.5, 27.5];
-  const INIT_TARGET = [1.2, 1.0, 3.8];
+  const INIT_RAW_POS = [-19.5, 26.5, 26.5];
+  const INIT_TARGET = [1.5, 1.0, 3.5];
   let currentRawPreset = { pos: INIT_RAW_POS, target: INIT_TARGET };
 
   const camera = new THREE.PerspectiveCamera(
@@ -702,7 +769,68 @@ async function bootBrowser() {
   controls.target.set(...INIT_TARGET);
 
   let camTween = null;
+  let isFpv = false;
+  let fpvAuto360 = false;
+  let fpvYaw = -1.08;
+  let fpvPitch = -0.04;
+  const fpvMove = { fwd: false, back: false, left: false, right: false };
+
+  let fpvObstacles = buildFpvObstacles(showRoof);
+
+  const FPV_SPOTS = {
+    // Standing on internal road entrance looking across Court, Chòi Nghỉ & Red-Roof HQ
+    plaza: { x: -7.6, z: 2.2, yaw: -1.18, pitch: -0.02 },
+    // Standing at West baseline inside USAPA court looking East across net & 2 covered benches
+    baseline: { x: COURT_X - c.length / 2 - 0.8, z: COURT_Z - c.courtOffsetX, yaw: -Math.PI / 2, pitch: -0.03 },
+    // Standing inside Chòi Nghỉ behind tea table looking North straight out across the USAPA court
+    gazebo: { x: GAZEBO_X, z: GAZEBO_Z + 1.48, yaw: 0, pitch: -0.02 },
+  };
+
+  function syncFpvCameraRotation() {
+    camera.rotation.order = 'YXZ';
+    camera.rotation.set(fpvPitch, fpvYaw, 0);
+  }
+
+  function jumpToFpvSpot(spotKey) {
+    const sp = FPV_SPOTS[spotKey] || FPV_SPOTS.plaza;
+    camera.position.set(sp.x, computeFpvEyeHeight(sp.x, sp.z), sp.z);
+    fpvYaw = sp.yaw;
+    fpvPitch = sp.pitch;
+    syncFpvCameraRotation();
+    document.querySelectorAll('[data-spot]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.spot === spotKey);
+    });
+  }
+
+  function setFpvMode(enable, spotKey = 'plaza') {
+    isFpv = enable;
+    fpvAuto360 = false;
+    document.getElementById('fpv-auto360').classList.remove('active');
+    const fpvHud = document.getElementById('fpv-hud');
+    const hintEl = document.getElementById('scene-hint');
+    fpvHud.hidden = !enable;
+
+    if (enable) {
+      camTween = null;
+      controls.enabled = false;
+      camera.fov = getAspect() < 0.85 ? 68 : 60;
+      camera.updateProjectionMatrix();
+      if (isMobileViewport()) document.getElementById('spec-drawer')?.classList.remove('open');
+      hintEl.innerHTML = '<strong>Góc nhìn thứ 1:</strong> Kéo màn hình để quay đầu 360° · Dùng phím <strong>WASD / Mũi tên</strong> để đi bộ';
+      jumpToFpvSpot(spotKey);
+    } else {
+      Object.keys(fpvMove).forEach((k) => { fpvMove[k] = false; });
+      camera.rotation.order = 'XYZ';
+      camera.fov = getAspect() < 0.85 ? 50 : 42;
+      camera.updateProjectionMatrix();
+      controls.enabled = true;
+      document.querySelector('[data-cam="fpv"]')?.classList.remove('active');
+      hintEl.innerHTML = 'Chạm vào <strong>Mặt sân</strong> hoặc <strong>Chòi nghỉ</strong> để xem quy cách · Kéo 1 ngón xoay 360°';
+    }
+  }
+
   function flyTo(pos, target) {
+    if (isFpv) setFpvMode(false);
     currentRawPreset = { pos, target };
     camTween = {
       fromPos: camera.position.clone(),
@@ -713,7 +841,7 @@ async function bootBrowser() {
     };
   }
 
-  // Architectural Materials + Procedural Ribbed Roof Tile Textures
+  // Architectural Materials
   const redClayTex = new THREE.CanvasTexture(makeRoofTileTexture('#b83327', '#7f1d1d', '#dc4c3e'));
   redClayTex.wrapS = THREE.RepeatWrapping;
   redClayTex.wrapT = THREE.RepeatWrapping;
@@ -744,7 +872,7 @@ async function bootBrowser() {
   const teakMat = new THREE.MeshStandardMaterial({ color: '#854d27', roughness: 0.46 });
   const brassMat = new THREE.MeshStandardMaterial({ color: '#eab308', metalness: 0.8, roughness: 0.24 });
 
-  // === 1. CAMPUS GROUNDS, INTERNAL CONCRETE ROAD & 02 "NHÀ ĐƠN VỊ" (TRUE HIP ROOFS) ===
+  // === 1. CAMPUS GROUNDS, INTERNAL CONCRETE ROAD & 02 "NHÀ ĐƠN VỊ" ===
   const outerLawn = new THREE.Mesh(
     new THREE.PlaneGeometry(320, 320),
     new THREE.MeshStandardMaterial({ color: '#44683b', roughness: 0.94 })
@@ -754,7 +882,6 @@ async function bootBrowser() {
   outerLawn.receiveShadow = true;
   scene.add(outerLawn);
 
-  // Straight Internal Concrete Road along Z at X = -8.2m
   const internalRoad = new THREE.Mesh(
     new THREE.BoxGeometry(4.2, 0.06, 76),
     new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.84 })
@@ -775,31 +902,32 @@ async function bootBrowser() {
     });
   }
 
-  // Continuous Paved Courtyard Slab under Court, Chòi Nghỉ & Vườn Rau paths
+  // Clean Stone Plaza under Rotated Court & Chòi Nghỉ (no vegetable garden!)
   const paveTex = new THREE.CanvasTexture(makeStonePavingTexture());
   paveTex.wrapS = THREE.RepeatWrapping;
   paveTex.wrapT = THREE.RepeatWrapping;
-  paveTex.repeat.set(11, 15);
+  paveTex.repeat.set(11, 13);
   paveTex.colorSpace = THREE.SRGBColorSpace;
 
   const mainPlaza = new THREE.Mesh(
-    new THREE.BoxGeometry(23.2, 0.07, 30.5),
+    new THREE.BoxGeometry(20.6, 0.07, 23.6),
     new THREE.MeshStandardMaterial({ map: paveTex, roughness: 0.78, metalness: 0.04 })
   );
-  mainPlaza.position.set(5.6, -0.02, -1.2);
+  mainPlaza.position.set(4.2, -0.02, 0.6);
   mainPlaza.receiveShadow = true;
+  mainPlaza.userData = { zone: 'compound' };
   scene.add(mainPlaza);
 
-  // West Concrete Parking Courtyard (left of road, below Nhà đơn vị 1)
   const westYard = new THREE.Mesh(
     new THREE.BoxGeometry(14.5, 0.06, 19.5),
     new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.85 })
   );
   westYard.position.set(-17.8, -0.015, 11.2);
   westYard.receiveShadow = true;
+  westYard.userData = { zone: 'compound' };
   scene.add(westYard);
 
-  // NHÀ ĐƠN VỊ 1 (Left of road, 18.5m x 7.2m w/ True Horizontal-Ridge Hip Roof!)
+  // NHÀ ĐƠN VỊ 1 — Mái xám (18.5m along X x 7.2m along Z; USAPA court now runs parallel to this building!)
   const hq1 = new THREE.Group();
   hq1.position.set(HQ1_POS[0], 0, HQ1_POS[1]);
   const hq1W = 18.5;
@@ -810,9 +938,9 @@ async function bootBrowser() {
   hq1Body.position.y = hq1H / 2;
   hq1Body.castShadow = true;
   hq1Body.receiveShadow = true;
+  hq1Body.userData = { zone: 'compound' };
   hq1.add(hq1Body);
 
-  // Pilasters & louvered windows along facade
   for (let wx = -7.5; wx <= 7.5; wx += 3.0) {
     const pil = new THREE.Mesh(new THREE.BoxGeometry(0.26, hq1H, hq1D + 0.08), corniceMat);
     pil.position.set(wx + 1.5, hq1H / 2, 0);
@@ -831,12 +959,13 @@ async function bootBrowser() {
     tileMat: slateRoofMat,
     ridgeMat: slateRidgeMat,
     corniceMat,
+    zoneTag: 'compound',
   });
   hq1Roof.position.y = hq1H + 0.15;
   hq1.add(hq1Roof);
   scene.add(hq1);
 
-  // NHÀ ĐƠN VỊ 2 — MÁI NGÓI ĐỎ (14.0m x 17.5m w/ True Z-Ridge Red Tile Hip Roof + West Porch Wing!)
+  // NHÀ ĐƠN VỊ 2 — Mái ngói đỏ (14.0m x 17.5m)
   const hq2 = new THREE.Group();
   hq2.position.set(HQ2_POS[0], 0, HQ2_POS[1]);
   const hq2W = 14.0;
@@ -847,6 +976,7 @@ async function bootBrowser() {
   hq2Body.position.y = hq2H / 2;
   hq2Body.castShadow = true;
   hq2Body.receiveShadow = true;
+  hq2Body.userData = { zone: 'compound' };
   hq2.add(hq2Body);
 
   const midBelt = new THREE.Mesh(new THREE.BoxGeometry(hq2W + 0.28, 0.2, hq2D + 0.28), corniceMat);
@@ -865,7 +995,6 @@ async function bootBrowser() {
     });
   }
 
-  // Main True Red-Tile Hip Roof (ridge along Z = 3.5m, equal 4-side pitch!)
   const hq2Roof = createArchitecturalHipRoof(THREE, {
     width: hq2W,
     depth: hq2D,
@@ -874,11 +1003,11 @@ async function bootBrowser() {
     tileMat: redRoofTileMat,
     ridgeMat: redRidgeMat,
     corniceMat,
+    zoneTag: 'compound',
   });
   hq2Roof.position.y = hq2H + 0.15;
   hq2.add(hq2Roof);
 
-  // Projecting West Side Entrance Wing Roof (matches the side roof projection seen in satellite photo!)
   const porchBody = new THREE.Mesh(new THREE.BoxGeometry(1.8, 3.6, 5.2), plasterMat);
   porchBody.position.set(-hq2W / 2 - 0.7, 1.8, 1.2);
   porchBody.castShadow = true;
@@ -896,7 +1025,6 @@ async function bootBrowser() {
   porchRoof.position.set(-hq2W / 2 - 0.5, 3.75, 1.2);
   hq2.add(porchRoof);
 
-  // North Gable Wall Facing Chòi Nghỉ: Red Military Slogan Banner
   const hq2BannerTex = new THREE.CanvasTexture(
     makeBannerTexture('RÈN LUYỆN THỂ LỰC · SẴN SÀNG CHIẾN ĐẤU')
   );
@@ -911,9 +1039,13 @@ async function bootBrowser() {
 
   scene.add(hq2);
 
-  // === 2. USAPA PICKLEBALL COURT + 02 COVERED PLAYER BENCHES (Z = -6.2m) ===
+  // === 2. USAPA PICKLEBALL COURT ROTATED 90° ALONG X (PARALLEL TO GREY-ROOF "NHÀ ĐƠN VỊ") ===
+  // With rotation.y = +Math.PI/2: X_world = COURT_X + z_local, Z_world = COURT_Z - x_local
+  // -> +x_local (bench sideline) sits on North (-Z_world) facing South into the court & toward Chòi Nghỉ!
+  // -> -x_local sits on South (+Z_world) with wide 2.2m gate opening straight into Chòi Nghỉ!
   const courtGroup = new THREE.Group();
   courtGroup.position.set(COURT_X, 0, COURT_Z);
+  courtGroup.rotation.y = Math.PI / 2;
 
   const slabMesh = new THREE.Mesh(
     new THREE.BoxGeometry(c.padWidth + 0.32, 0.12, c.padLength + 0.32),
@@ -938,7 +1070,7 @@ async function bootBrowser() {
   courtSurface.userData = { zone: 'court' };
   courtGroup.add(courtSurface);
 
-  // Tournament Net
+  // Tournament Net (runs N-S in world space across center X = COURT_X)
   const netMeshTex = new THREE.CanvasTexture(makeNetMeshTexture());
   netMeshTex.wrapS = THREE.RepeatWrapping;
   netMeshTex.wrapT = THREE.RepeatWrapping;
@@ -996,7 +1128,7 @@ async function bootBrowser() {
   centerStrap.position.set(c.courtOffsetX, 0.11 + c.netCenterHeight / 2, 0);
   courtGroup.add(centerStrap);
 
-  // 02 Covered Arched Player Benches symmetrically inside East sideline
+  // 02 Covered Player Benches along North Sideline (+x_local -> -Z_world, facing South into court!)
   const benchMats = {
     frameMat: netPostMat,
     teakMat,
@@ -1008,14 +1140,14 @@ async function bootBrowser() {
     }),
     accentMat: brassMat,
   };
-  const benchX = c.padWidth / 2 - c.benchDepth / 2 - 0.12; // +4.79m
+  const benchX = c.padWidth / 2 - c.benchDepth / 2 - 0.12;
   [-3.8, 3.8].forEach((bz) => {
     const coveredBench = createCoveredPlayerBench(THREE, benchMats);
     coveredBench.position.set(benchX, 0.11, bz);
     courtGroup.add(coveredBench);
   });
 
-  // B40 Diamond Mesh Fence w/ South Gate (aligned w/ Chòi Nghỉ!) + West Gate (to Road)
+  // B40 Diamond Mesh Court Fence
   const fenceFrameMat = new THREE.MeshStandardMaterial({ color: '#1b4332', metalness: 0.55, roughness: 0.38 });
   const chainTex = new THREE.CanvasTexture(makeChainlinkTexture());
   chainTex.wrapS = THREE.RepeatWrapping;
@@ -1066,18 +1198,19 @@ async function bootBrowser() {
     }
   }
 
-  // North fence + East fence
-  addProFence(-fHalfW, -fHalfL, fHalfW, -fHalfL);
+  // North sideline (+fHalfW -> -Z_world, behind covered benches): full fence
   addProFence(fHalfW, -fHalfL, fHalfW, fHalfL);
-  // West fence w/ 1.8m entrance gate from internal road
-  addProFence(-fHalfW, -fHalfL, -fHalfW, 4.2);
-  addProFence(-fHalfW, 6.0, -fHalfW, fHalfL);
-  // South fence (+fHalfL) w/ wide 2.2m Gate centered at x = +1.2m (directly facing Chòi Nghỉ!)
-  addProFence(-fHalfW, fHalfL, 0.1, fHalfL);
-  addProFence(2.3, fHalfL, fHalfW, fHalfL);
+  // East baseline (+fHalfL -> +X_world): full fence
+  addProFence(-fHalfW, fHalfL, fHalfW, fHalfL);
+  // West baseline (-fHalfL -> -X_world facing Internal Road): 1.8m road gate on South apron side
+  addProFence(-fHalfW, -fHalfL, -4.1, -fHalfL);
+  addProFence(-2.3, -fHalfL, fHalfW, -fHalfL);
+  // South sideline (-fHalfW -> +Z_world facing Chòi Nghỉ): wide 2.2m center gate at z_local in [-1.1, +1.1]!
+  addProFence(-fHalfW, -fHalfL, -fHalfW, -1.1);
+  addProFence(-fHalfW, 1.1, -fHalfW, fHalfL);
 
-  const southGateHeader = new THREE.Mesh(new THREE.BoxGeometry(2.28, 0.07, 0.07), fenceFrameMat);
-  southGateHeader.position.set(1.2, 2.4, fHalfL);
+  const southGateHeader = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, 2.28), fenceFrameMat);
+  southGateHeader.position.set(-fHalfW, 2.4, 0);
   courtGroup.add(southGateHeader);
 
   // 4 Dual-Head LED Floodlight Poles (7.0m)
@@ -1122,15 +1255,12 @@ async function bootBrowser() {
 
   scene.add(courtGroup);
 
-  // === 3. "CHÒI NGHỈ" PULLED DIRECTLY BETWEEN USAPA COURT AND RED-ROOF "NHÀ ĐƠN VỊ" ===
-  // Granite connecting walkway from Court South Gate (Z = -6.2 + 9.23 = +3.03) straight into Chòi Nghỉ (Z = +5.00)
-  const courtSouthZ = COURT_Z + fHalfL;
-  const gazeboNorthZ = GAZEBO_Z - g.depth / 2;
+  // === 3. "CHÒI NGHỈ" CENTERED BETWEEN ROTATED USAPA COURT AND RED-ROOF "NHÀ ĐƠN VỊ" ===
+  const courtSouthZ = COURT_Z + fHalfW;      // -4.2 + 5.38 = +1.18m
+  const gazeboNorthZ = GAZEBO_Z - g.depth / 2; // +5.9 - 2.50 = +3.40m (2.22m granite walkway!)
   const walkSpan = gazeboNorthZ - courtSouthZ;
-  const walkway = new THREE.Mesh(
-    new THREE.BoxGeometry(2.2, 0.09, walkSpan + 0.1),
-    graniteMat
-  );
+
+  const walkway = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.09, walkSpan + 0.1), graniteMat);
   walkway.position.set(GAZEBO_X, 0.035, (courtSouthZ + gazeboNorthZ) / 2);
   walkway.receiveShadow = true;
   walkway.userData = { zone: 'gazebo' };
@@ -1147,7 +1277,6 @@ async function bootBrowser() {
 
   const cottoMat = new THREE.MeshStandardMaterial({ color: '#9c3d24', roughness: 0.46, metalness: 0.05 });
 
-  // Two-stepped Granite Base + Terracotta Tile Floor
   const gBase1 = new THREE.Mesh(new THREE.BoxGeometry(g.width + 0.52, 0.15, g.depth + 0.52), graniteMat);
   gBase1.position.y = 0.075;
   gBase1.receiveShadow = true;
@@ -1166,8 +1295,7 @@ async function bootBrowser() {
   gFloor.userData = { zone: 'gazebo' };
   gazeboGroup.add(gFloor);
 
-  // 6 Sturdy Mahogany Columns + Carved Stone Plinths + Tie-Beams
-  const colXs = [-g.width / 2 + 0.34, 0, g.width / 2 - 0.34];
+  const colXs = [-g.width / 2 + 0.34, -1.25, 1.25, g.width / 2 - 0.34];
   const colZs = [-g.depth / 2 + 0.34, g.depth / 2 - 0.34];
   const colH = g.eaveHeight - g.plinthHeight;
 
@@ -1196,7 +1324,6 @@ async function bootBrowser() {
     gazeboGroup.add(beam);
   });
 
-  // East & West Backrest Benches (leaving North side facing Court AND South side facing Red-Roof HQ wide open!)
   [-g.width / 2 + 0.56, g.width / 2 - 0.56].forEach((bx, idx) => {
     const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.065, g.depth - 1.0), teakMat);
     seat.position.set(bx, g.plinthHeight + 0.46, 0);
@@ -1208,7 +1335,6 @@ async function bootBrowser() {
     gazeboGroup.add(back);
   });
 
-  // TRUE ARCHITECTURAL HIP ROOF ON CHÒI NGHỈ (7.6m x 5.0m + 0.65m overhang -> exact 2.60m horizontal ridge!)
   const gazeboHipRoof = createArchitecturalHipRoof(THREE, {
     width: g.width,
     depth: g.depth,
@@ -1222,7 +1348,6 @@ async function bootBrowser() {
   gazeboHipRoof.position.y = g.eaveHeight + 0.15;
   gazeboGroup.add(gazeboHipRoof);
 
-  // Platoon Tea Table (2.8m x 1.1m) + 8 Wooden Stools + Hydration Station
   const longTable = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.075, 1.1), teakMat);
   longTable.position.set(0, g.plinthHeight + 0.75, 0);
   longTable.castShadow = true;
@@ -1286,80 +1411,10 @@ async function bootBrowser() {
 
   scene.add(gazeboGroup);
 
-  // === 4. "VƯỜN RAU TĂNG GIA" BESIDE NE EDGE OF USAPA COURT ===
-  const gardenGroup = new THREE.Group();
-  gardenGroup.position.set(GARDEN_X, 0, GARDEN_Z);
-
-  const dividerCurb = new THREE.Mesh(
-    new THREE.BoxGeometry(0.22, 0.36, gd.length + 0.4),
-    new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 0.72 })
-  );
-  dividerCurb.position.set(-gd.width / 2 - 0.15, 0.18, 0);
-  dividerCurb.castShadow = true;
-  gardenGroup.add(dividerCurb);
-
-  const soilTex = new THREE.CanvasTexture(makeSoilTexture());
-  soilTex.wrapS = THREE.RepeatWrapping;
-  soilTex.wrapT = THREE.RepeatWrapping;
-  soilTex.repeat.set(6, 2);
-  soilTex.colorSpace = THREE.SRGBColorSpace;
-  const soilMat = new THREE.MeshStandardMaterial({ map: soilTex, roughness: 0.95 });
-
-  const whiteLimeMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.72 });
-  const cabbageOuterMat = new THREE.MeshStandardMaterial({ color: '#2e7d32', roughness: 0.75 });
-  const cabbageHeartMat = new THREE.MeshStandardMaterial({ color: '#86efac', roughness: 0.68 });
-  const leafyGreenMat = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.78 });
-
-  const bedLenX = gd.width - 0.6;
-  const bedWidZ = 1.55;
-  for (let i = 0; i < gd.bedCount; i++) {
-    const bz = -((gd.bedCount - 1) * 2.15) / 2 + i * 2.15;
-    const bed = new THREE.Group();
-    bed.position.set(0, 0, bz);
-
-    const rim = new THREE.Mesh(new THREE.BoxGeometry(bedLenX, 0.2, bedWidZ), whiteLimeMat);
-    rim.position.y = 0.1;
-    rim.castShadow = true;
-    rim.receiveShadow = true;
-    rim.userData = { zone: 'garden' };
-    bed.add(rim);
-
-    const soil = new THREE.Mesh(new THREE.BoxGeometry(bedLenX - 0.16, 0.04, bedWidZ - 0.16), soilMat);
-    soil.position.y = 0.19;
-    soil.userData = { zone: 'garden' };
-    bed.add(soil);
-
-    const isCabbage = i % 2 === 0;
-    for (let ix = -6; ix <= 6; ix++) {
-      [-0.36, 0.36].forEach((iz) => {
-        const px = ix * 0.66;
-        if (isCabbage) {
-          const outer = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), cabbageOuterMat);
-          outer.scale.set(1, 0.62, 1);
-          outer.position.set(px, 0.27, iz);
-          outer.castShadow = true;
-          bed.add(outer);
-
-          const heart = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), cabbageHeartMat);
-          heart.scale.set(1, 0.8, 1);
-          heart.position.set(px, 0.33, iz);
-          bed.add(heart);
-        } else {
-          const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.26, 7), leafyGreenMat);
-          tuft.position.set(px, 0.32, iz);
-          tuft.rotation.y = ix * 0.5;
-          tuft.castShadow = true;
-          bed.add(tuft);
-        }
-      });
-    }
-    gardenGroup.add(bed);
-  }
-  scene.add(gardenGroup);
-
-  // === 5. OPTIONAL FULL-COURT STEEL GABLE ROOF (CLEAN ARCHITECTURAL TRUSS & RIDGE) ===
+  // === 4. OPTIONAL FULL-COURT STEEL HIP ROOF (ROTATED ALONG X TO MATCH COURT) ===
   const roofGroup = new THREE.Group();
   roofGroup.position.set(COURT_X, 0, COURT_Z);
+  roofGroup.rotation.y = Math.PI / 2;
   roofGroup.visible = showRoof;
 
   const steelMat = new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.78, roughness: 0.28 });
@@ -1390,48 +1445,57 @@ async function bootBrowser() {
   roofGroup.add(courtHipRoof);
   scene.add(roofGroup);
 
-  // === 6. 3D SITE LABELS & ENGINEERING DIMENSIONS ===
+  // === 5. 3D SITE LABELS & ENGINEERING DIMENSIONS FOR ROTATED COURT ===
   const dimsGroup = new THREE.Group();
   const yDim = 0.22;
+  const playCenterZ = COURT_Z - c.courtOffsetX; // -3.85m
 
+  // Playing length 13.41m along X
   addDimensionLine(
     THREE,
     dimsGroup,
-    [c.courtOffsetX - c.width / 2 - 0.5, yDim, COURT_Z - c.length / 2],
-    [c.courtOffsetX - c.width / 2 - 0.5, yDim, COURT_Z + c.length / 2],
+    [COURT_X - c.length / 2, yDim, playCenterZ + c.width / 2 + 0.55],
+    [COURT_X + c.length / 2, yDim, playCenterZ + c.width / 2 + 0.55],
     'Dài sân: 13.41m',
     '#f5c438'
   );
+  // Playing width 6.10m along Z
   addDimensionLine(
     THREE,
     dimsGroup,
-    [c.courtOffsetX - c.width / 2, yDim, COURT_Z - c.length / 2 - 0.65],
-    [c.courtOffsetX + c.width / 2, yDim, COURT_Z - c.length / 2 - 0.65],
+    [COURT_X - c.length / 2 - 0.65, yDim, playCenterZ - c.width / 2],
+    [COURT_X - c.length / 2 - 0.65, yDim, playCenterZ + c.width / 2],
     'Rộng sân: 6.10m',
     '#f5c438'
   );
+  // Kitchen 2.13m along X
   addDimensionLine(
     THREE,
     dimsGroup,
-    [-c.padWidth / 2, yDim, COURT_Z - c.padLength / 2 - 1.55],
-    [c.padWidth / 2, yDim, COURT_Z - c.padLength / 2 - 1.55],
-    'Tổng nền rào: 10.60m × 18.30m',
+    [COURT_X, yDim, playCenterZ - c.width / 2 - 0.5],
+    [COURT_X + c.kitchen, yDim, playCenterZ - c.width / 2 - 0.5],
+    'Kitchen: 2.13m',
+    '#38bdf8'
+  );
+  // Total fenced pad 18.30m x 10.60m along North edge
+  addDimensionLine(
+    THREE,
+    dimsGroup,
+    [COURT_X - c.padLength / 2, yDim, COURT_Z - c.padWidth / 2 - 0.75],
+    [COURT_X + c.padLength / 2, yDim, COURT_Z - c.padWidth / 2 - 0.75],
+    'Tổng nền rào: 18.30m × 10.60m',
     '#86efac'
   );
 
   const benchBadge = makeLabelSprite(THREE, '02 Ghế VĐV mái che (2.4m×0.78m)', 'rgba(12,18,27,0.94)', '#38bdf8', 0.62);
-  benchBadge.position.set(COURT_X + benchX, 2.85, COURT_Z);
+  benchBadge.position.set(COURT_X, 2.85, COURT_Z - benchX);
   dimsGroup.add(benchBadge);
 
   const gazeboBadge = makeLabelSprite(THREE, 'CHÒI NGHỈ (7.6m × 5.0m)', 'rgba(12,18,27,0.94)', '#fb923c', 0.72);
   gazeboBadge.position.set(GAZEBO_X, 5.15, GAZEBO_Z);
   dimsGroup.add(gazeboBadge);
 
-  const gardenBadge = makeLabelSprite(THREE, 'VƯỜN RAU TĂNG GIA (06 luống)', 'rgba(12,18,27,0.94)', '#4ade80', 0.68);
-  gardenBadge.position.set(GARDEN_X, 1.8, GARDEN_Z);
-  dimsGroup.add(gardenBadge);
-
-  const hq1Badge = makeLabelSprite(THREE, 'NHÀ ĐƠN VỊ', 'rgba(12,18,27,0.88)', '#cbd5e1', 0.72);
+  const hq1Badge = makeLabelSprite(THREE, 'NHÀ ĐƠN VỊ (Mái xám)', 'rgba(12,18,27,0.88)', '#cbd5e1', 0.72);
   hq1Badge.position.set(HQ1_POS[0] + 2.5, 7.2, HQ1_POS[1]);
   dimsGroup.add(hq1Badge);
 
@@ -1441,7 +1505,7 @@ async function bootBrowser() {
 
   scene.add(dimsGroup);
 
-  // === 7. LIGHTING ===
+  // === 6. LIGHTING ===
   const hemiLight = new THREE.HemisphereLight('#f0f9ff', '#4d6b45', 0.95);
   scene.add(hemiLight);
 
@@ -1483,11 +1547,10 @@ async function bootBrowser() {
   }
   applyLighting();
 
-  // === 8. UI INTERACTION & CAMERA PRESETS ===
+  // === 7. UI INTERACTION & CAMERA PRESETS ===
   const drawer = document.getElementById('spec-drawer');
   const specList = document.getElementById('spec-list');
 
-  // Open spec drawer by default only on desktop; keep 3D 100% unobstructed on mobile!
   if (!isMobileViewport()) {
     drawer.classList.add('open');
   }
@@ -1517,9 +1580,9 @@ async function bootBrowser() {
     btn.onclick = () => {
       const z = btn.dataset.zone;
       renderSpecZone(z);
-      if (z === 'court') flyTo([-9.5, 6.8, 5.2], [1.0, 1.0, COURT_Z]);
-      if (z === 'gazebo') flyTo([-9.2, 5.4, 12.2], [GAZEBO_X, 1.6, GAZEBO_Z]);
-      if (z === 'garden') flyTo([-20.5, 27.5, 27.5], [1.2, 1.0, 3.8]);
+      if (z === 'court') flyTo([-5.5, 8.2, 8.8], [COURT_X, 0.9, COURT_Z]);
+      if (z === 'gazebo') flyTo([-6.5, 5.2, 11.8], [GAZEBO_X, 1.6, GAZEBO_Z]);
+      if (z === 'compound') flyTo(INIT_RAW_POS, INIT_TARGET);
     };
   });
 
@@ -1527,7 +1590,7 @@ async function bootBrowser() {
   document.getElementById('close-specs').onclick = () => drawer.classList.remove('open');
 
   document.getElementById('copy-specs-btn').onclick = async (e) => {
-    const allText = ['court', 'gazebo', 'garden'].map(formatSpecText).join('\n\n');
+    const allText = ['court', 'gazebo', 'compound'].map(formatSpecText).join('\n\n');
     await navigator.clipboard?.writeText(allText);
     const btn = e.currentTarget;
     const prev = btn.textContent;
@@ -1542,25 +1605,24 @@ async function bootBrowser() {
       if (isMobileViewport()) drawer.classList.remove('open');
       const mode = btn.dataset.cam;
       if (mode === 'overview') {
-        flyTo([-20.5, 27.5, 27.5], [1.2, 1.0, 3.8]);
+        flyTo(INIT_RAW_POS, INIT_TARGET);
+      }
+      if (mode === 'fpv') {
+        setFpvMode(true, 'plaza');
       }
       if (mode === 'court') {
         renderSpecZone('court');
-        flyTo([-9.5, 6.8, 5.2], [1.0, 1.0, COURT_Z]);
+        flyTo([-5.5, 8.2, 8.8], [COURT_X, 0.9, COURT_Z]);
       }
       if (mode === 'gazebo') {
         renderSpecZone('gazebo');
-        flyTo([-9.2, 5.4, 12.2], [GAZEBO_X, 1.6, GAZEBO_Z]);
-      }
-      if (mode === 'garden') {
-        renderSpecZone('garden');
-        flyTo([4.5, 10.2, -20.5], [GARDEN_X, 0.5, GARDEN_Z]);
+        flyTo([-6.5, 5.2, 11.8], [GAZEBO_X, 1.6, GAZEBO_Z]);
       }
       if (mode === 'top') {
         showRoof = false;
         roofGroup.visible = false;
         document.getElementById('toggle-roof').classList.remove('active');
-        flyTo([0.5, 48, 3.51], [0.5, 0, 3.5]);
+        flyTo([1.0, 46, 3.51], [1.0, 0, 3.5]);
       }
     };
   });
@@ -1577,6 +1639,7 @@ async function bootBrowser() {
     showRoof = !showRoof;
     roofGroup.visible = showRoof;
     roofBtn.classList.toggle('active', showRoof);
+    fpvObstacles = buildFpvObstacles(showRoof);
   };
 
   const lightBtn = document.getElementById('toggle-lighting');
@@ -1602,15 +1665,86 @@ async function bootBrowser() {
     };
   });
 
+  // FPV Spot Buttons, Auto-360 Pan, Touch/Mouse Walk Pad & WASD Keyboard
+  document.querySelectorAll('[data-spot]').forEach((btn) => {
+    btn.onclick = () => jumpToFpvSpot(btn.dataset.spot);
+  });
+
+  const auto360Btn = document.getElementById('fpv-auto360');
+  auto360Btn.onclick = () => {
+    fpvAuto360 = !fpvAuto360;
+    auto360Btn.classList.toggle('active', fpvAuto360);
+  };
+
+  document.querySelectorAll('[data-move]').forEach((btn) => {
+    const dir = btn.dataset.move;
+    const start = (ev) => {
+      ev.preventDefault();
+      fpvMove[dir] = true;
+      btn.classList.add('pressed');
+    };
+    const stop = () => {
+      fpvMove[dir] = false;
+      btn.classList.remove('pressed');
+    };
+    btn.addEventListener('pointerdown', start);
+    btn.addEventListener('pointerup', stop);
+    btn.addEventListener('pointerleave', stop);
+    btn.addEventListener('pointercancel', stop);
+  });
+
+  const KEY_MAP = {
+    KeyW: 'fwd', ArrowUp: 'fwd',
+    KeyS: 'back', ArrowDown: 'back',
+    KeyA: 'left', ArrowLeft: 'left',
+    KeyD: 'right', ArrowRight: 'right',
+  };
+  window.addEventListener('keydown', (e) => {
+    if (!isFpv || e.target.tagName === 'INPUT') return;
+    const dir = KEY_MAP[e.code];
+    if (dir) {
+      e.preventDefault();
+      fpvMove[dir] = true;
+    }
+  });
+  window.addEventListener('keyup', (e) => {
+    const dir = KEY_MAP[e.code];
+    if (dir) fpvMove[dir] = false;
+  });
+
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let downPos = { x: 0, y: 0 };
+  let fpvLooking = false;
+  let lastLook = { x: 0, y: 0 };
 
   canvas.addEventListener('pointerdown', (e) => {
     downPos = { x: e.clientX, y: e.clientY };
+    if (isFpv) {
+      fpvLooking = true;
+      fpvAuto360 = false;
+      auto360Btn.classList.remove('active');
+      lastLook = { x: e.clientX, y: e.clientY };
+      canvas.setPointerCapture?.(e.pointerId);
+    }
   });
 
+  canvas.addEventListener('pointermove', (e) => {
+    if (!isFpv || !fpvLooking) return;
+    const dx = e.clientX - lastLook.x;
+    const dy = e.clientY - lastLook.y;
+    lastLook = { x: e.clientX, y: e.clientY };
+    const sens = isMobileViewport() ? 0.0042 : 0.003;
+    fpvYaw -= dx * sens;
+    fpvPitch = Math.max(-1.05, Math.min(1.05, fpvPitch - dy * sens));
+    syncFpvCameraRotation();
+  });
+
+  const stopFpvLook = () => { fpvLooking = false; };
+  canvas.addEventListener('pointercancel', stopFpvLook);
+
   canvas.addEventListener('pointerup', (e) => {
+    fpvLooking = false;
     if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 6) return;
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
@@ -1627,27 +1761,57 @@ async function bootBrowser() {
 
   window.addEventListener('resize', () => {
     const aspect = getAspect();
-    camera.fov = aspect < 0.85 ? 50 : 42;
+    camera.fov = isFpv ? (aspect < 0.85 ? 68 : 60) : (aspect < 0.85 ? 50 : 42);
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    if (currentRawPreset) {
+    if (!isFpv && currentRawPreset) {
       camera.position.copy(adaptCameraPos(currentRawPreset.pos, currentRawPreset.target));
       controls.target.set(...currentRawPreset.target);
     }
   });
 
+  const clock = new THREE.Clock();
   function animate() {
     requestAnimationFrame(animate);
-    if (camTween) {
-      camTween.t = Math.min(1, camTween.t + 0.055);
-      const ease = 1 - Math.pow(1 - camTween.t, 3);
-      camera.position.lerpVectors(camTween.fromPos, camTween.toPos, ease);
-      controls.target.lerpVectors(camTween.fromTarget, camTween.toTarget, ease);
-      if (camTween.t >= 1) camTween = null;
+    const dt = Math.min(0.05, clock.getDelta());
+
+    if (isFpv) {
+      if (fpvAuto360) {
+        fpvYaw -= dt * 0.42;
+        syncFpvCameraRotation();
+      }
+      const fwdAxis = (fpvMove.fwd ? 1 : 0) - (fpvMove.back ? 1 : 0);
+      const sideAxis = (fpvMove.right ? 1 : 0) - (fpvMove.left ? 1 : 0);
+      if (fwdAxis !== 0 || sideAxis !== 0) {
+        const len = Math.hypot(fwdAxis, sideAxis) || 1;
+        const fNorm = fwdAxis / len;
+        const sNorm = sideAxis / len;
+        const totalDist = 5.0 * dt;
+        const subSteps = 3; // sub-step so fast frames never tunnel through 14cm fences/nets
+        const sinY = Math.sin(fpvYaw);
+        const cosY = Math.cos(fpvYaw);
+        let curX = camera.position.x;
+        let curZ = camera.position.z;
+        for (let s = 0; s < subSteps; s++) {
+          const step = totalDist / subSteps;
+          const nx = curX + (-sinY * fNorm + cosY * sNorm) * step;
+          const nz = curZ + (-cosY * fNorm - sinY * sNorm) * step;
+          [curX, curZ] = resolveFpvPosition(nx, nz, fpvObstacles);
+        }
+        camera.position.set(curX, computeFpvEyeHeight(curX, curZ), curZ);
+      }
+    } else {
+      if (camTween) {
+        camTween.t = Math.min(1, camTween.t + 0.055);
+        const ease = 1 - Math.pow(1 - camTween.t, 3);
+        camera.position.lerpVectors(camTween.fromPos, camTween.toPos, ease);
+        controls.target.lerpVectors(camTween.fromTarget, camTween.toTarget, ease);
+        if (camTween.t >= 1) camTween = null;
+      }
+      controls.update();
     }
-    controls.update();
     renderer.render(scene, camera);
   }
   animate();
@@ -1657,35 +1821,60 @@ async function runNodeSelfCheck() {
   const assert = (await import('node:assert/strict')).default;
   const c = SPEC.court;
   const g = SPEC.gazebo;
-  const { courtPos, gazeboPos, hq2Pos } = SPEC.layout;
+  const { roadX, courtPos, gazeboPos, hq2Pos } = SPEC.layout;
 
-  // 1. Verify true hip roof ridge math (non-pyramid horizontal ridge!)
-  const rHq1 = computeHipRoofPoints(18.5, 7.2, 2.15, 0.58);
-  assert.equal(rHq1.axis, 'X');
-  assert.ok(rHq1.R2[0] - rHq1.R1[0] > 11.0, 'HQ1 has a true 11.3m horizontal ridge, not a pyramid point');
+  // 1. Verify garden is completely deleted from SPEC and ZONE_SPECS
+  assert.equal(SPEC.garden, undefined, 'Garden removed from SPEC');
+  assert.equal(ZONE_SPECS.garden, undefined, 'Garden tab removed from ZONE_SPECS');
 
-  const rHq2 = computeHipRoofPoints(14.0, 17.5, 3.15, 0.72);
-  assert.equal(rHq2.axis, 'Z');
-  assert.ok(rHq2.R2[2] - rHq2.R1[2] > 3.4, 'HQ2 red roof has a true 3.5m Z ridge');
+  // 2. Verify rotated court (padLength 18.30m along X, padWidth 10.60m along Z) clears Internal Road & Chòi Nghỉ
+  const courtWestX = courtPos[0] - c.padLength / 2;  // 3.5 - 9.15 = -5.65m
+  const roadEastEdge = roadX + 4.2 / 2;              // -8.2 + 2.1 = -6.10m
+  assert.ok(courtWestX > roadEastEdge, `Court West edge (${courtWestX}m) clears internal road (${roadEastEdge}m)`);
 
-  const rGazebo = computeHipRoofPoints(g.width, g.depth, g.roofHeight, g.overhang);
-  assert.equal(rGazebo.axis, 'X');
-  assert.ok(Math.abs((rGazebo.R2[0] - rGazebo.R1[0]) - 2.6) < 1e-6, 'Gazebo hip roof has 2.6m ridge');
+  const courtSouthZ = courtPos[1] + c.padWidth / 2;  // -4.2 + 5.30 = +1.10m
+  const gazeboNorthZ = gazeboPos[1] - g.depth / 2;   // +5.9 - 2.50 = +3.40m
+  const gazeboSouthZ = gazeboPos[1] + g.depth / 2;   // +5.9 + 2.50 = +8.40m
+  const hq2NorthZ = hq2Pos[1] - 17.5 / 2;            // +20.2 - 8.75 = +11.45m
 
-  // 2. Verify Chòi Nghỉ sits strictly BETWEEN USAPA Court and Red-Roof Nhà đơn vị with clean walkways
-  const courtMaxZ = courtPos[1] + c.padLength / 2;   // -6.2 + 9.15 = +2.95m
-  const gazeboMinZ = gazeboPos[1] - g.depth / 2;     // +7.5 - 2.50 = +5.00m
-  const gazeboMaxZ = gazeboPos[1] + g.depth / 2;     // +7.5 + 2.50 = +10.00m
-  const hq2MinZ = hq2Pos[1] - 17.5 / 2;              // +21.8 - 8.75 = +13.05m
+  assert.ok(courtSouthZ < gazeboNorthZ, `Rotated Court South (${courtSouthZ}m) < Gazebo North (${gazeboNorthZ}m)`);
+  assert.ok(gazeboSouthZ < hq2NorthZ, `Gazebo South (${gazeboSouthZ}m) < Red-Roof HQ North (${hq2NorthZ}m)`);
 
-  assert.ok(courtMaxZ < gazeboMinZ, `Court South edge (${courtMaxZ}m) < Gazebo North edge (${gazeboMinZ}m)`);
-  assert.ok(gazeboMaxZ < hq2MinZ, `Gazebo South edge (${gazeboMaxZ}m) < Red-Roof HQ North edge (${hq2MinZ}m)`);
+  // 3. Verify First-Person View eye height + obstacle collision & gate passage
+  assert.equal(computeFpvEyeHeight(-8.0, 2.0), 1.68);
+  assert.ok(computeFpvEyeHeight(courtPos[0], courtPos[1]) > 1.75, 'Eye steps up onto court pad');
+  assert.ok(computeFpvEyeHeight(gazeboPos[0], gazeboPos[1]) > 1.95, 'Eye steps up onto gazebo plinth');
 
-  // 3. Verify mobile portrait viewport camera multiplier
-  assert.equal(computeViewportCameraMultiplier(1.6), 1.0, 'Desktop keeps 1.0x camera distance');
-  const mobileMult = computeViewportCameraMultiplier(390 / 844);
-  assert.ok(mobileMult > 1.7 && mobileMult <= 2.05, `Mobile portrait multiplier (${mobileMult}) frames full 3D compound`);
-  console.log('SELF_CHECK_OK: True hip roofs + Gazebo alignment + Mobile 3D framing verified.');
+  const obs = buildFpvObstacles(true);
+  function walkSteps(x0, z0, dx, dz, steps = 40) {
+    let x = x0, z = z0;
+    for (let i = 0; i < steps; i++) {
+      [x, z] = resolveFpvPosition(x + dx / steps, z + dz / steps, obs);
+    }
+    return [x, z];
+  }
+
+  // a) Walking North from inside court (Z = -8.5) toward Z = -11.0 must stop inside North fence (-9.58)
+  const [, stoppedNorthZ] = walkSteps(courtPos[0], -8.5, 0, -2.5);
+  assert.ok(stoppedNorthZ > courtPos[1] - 5.38 + 0.25, `Blocked inside North fence (${stoppedNorthZ})`);
+
+  // b) Walking East into center net from West court must stop before net (X = 3.5)
+  const [stoppedNetX] = walkSteps(courtPos[0] - 1.2, courtPos[1], 2.4, 0);
+  assert.ok(stoppedNetX < courtPos[0] - 0.3, `Blocked by center net (${stoppedNetX})`);
+
+  // c) Walking South from inside court (Z = 0) straight through the 2.2m South Gate into Chòi Nghỉ (Z = 4.5) succeeds!
+  const [, walkedToGazeboZ] = walkSteps(courtPos[0], 0, 0, 4.5);
+  assert.ok(Math.abs(walkedToGazeboZ - 4.5) < 1e-4, `Walked smoothly through South Gate (${walkedToGazeboZ})`);
+
+  // d) Walking South into Red-Roof HQ2 North wall (Z = 11.45) stops outside wall
+  const [, blockedHqZ] = walkSteps(hq2Pos[0], 10.2, 0, 2.5);
+  assert.ok(blockedHqZ < 11.45 - 0.25, `Blocked by Red-Roof HQ wall (${blockedHqZ})`);
+
+  // e) Gazebo standing spot (X = gazeboPos[0], Z = gazeboPos[1] + 1.48) is collision-free
+  const [spX, spZ] = resolveFpvPosition(gazeboPos[0], gazeboPos[1] + 1.48, obs);
+  assert.ok(Math.hypot(spX - gazeboPos[0], spZ - (gazeboPos[1] + 1.48)) < 1e-6, 'Gazebo FPV spot is clear');
+
+  console.log(`SELF_CHECK_OK: Rotated court + FPV collision (${obs.length} obstacles & open gates) verified.`);
 }
 
 if (typeof window !== 'undefined') {

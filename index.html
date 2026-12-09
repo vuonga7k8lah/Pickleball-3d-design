@@ -24,7 +24,7 @@
       <div>
         <h1 id="project-title">SÂN PICKLEBALL CẦU BÔN — MẶT BẰNG THỰC TẾ ĐƠN VỊ</h1>
         <p class="club-meta">
-          <span>01 Sân USAPA (02 ghế mái che) · Chòi nghỉ 7.6×5.0m · Vườn rau · 02 Nhà đơn vị</span>
+          <span>01 Sân USAPA (quay dọc theo Nhà mái xám · 02 ghế mái che) · Chòi nghỉ 7.6×5.0m</span>
         </p>
       </div>
     </div>
@@ -36,16 +36,33 @@
 
   <!-- Hint -->
   <div id="scene-hint" class="scene-hint">
-    Chạm vào <strong>Mặt sân</strong>, <strong>Chòi nước</strong> hoặc <strong>Vườn tăng gia</strong> để xem quy cách · Xoay 360°
+    Chạm vào <strong>Mặt sân</strong> hoặc <strong>Chòi nghỉ</strong> để xem quy cách · Kéo 1 ngón xoay 360°
+  </div>
+
+  <!-- First-Person View (FPV) Walkthrough HUD -->
+  <div id="fpv-hud" class="fpv-hud" hidden aria-label="Điều khiển góc nhìn thứ nhất">
+    <div class="fpv-spots">
+      <button type="button" class="fpv-spot active" data-spot="plaza">Đứng đầu sân</button>
+      <button type="button" class="fpv-spot" data-spot="baseline">Vạch phát bóng</button>
+      <button type="button" class="fpv-spot" data-spot="gazebo">Trong Chòi nghỉ</button>
+      <button type="button" id="fpv-auto360" class="fpv-spot">Quay 360°</button>
+    </div>
+
+    <div class="fpv-pad" aria-label="Di chuyển đi bộ">
+      <button type="button" class="pad-btn up" data-move="fwd" aria-label="Tiến">▲</button>
+      <button type="button" class="pad-btn left" data-move="left" aria-label="Sang trái">◀</button>
+      <button type="button" class="pad-btn down" data-move="back" aria-label="Lùi">▼</button>
+      <button type="button" class="pad-btn right" data-move="right" aria-label="Sang phải">▶</button>
+    </div>
   </div>
 
   <!-- Bottom Control Dock -->
   <nav class="hud-dock" aria-label="Điều khiển góc nhìn và hiển thị kỹ thuật">
     <div class="dock-group" role="group" aria-label="Góc nhìn">
-      <button type="button" class="chip active" data-cam="overview">Theo ảnh mặt bằng</button>
+      <button type="button" class="chip active" data-cam="overview">Toàn cảnh</button>
+      <button type="button" class="chip" data-cam="fpv">Góc nhìn thứ 1</button>
       <button type="button" class="chip" data-cam="court">Cận sân &amp; Ghế</button>
       <button type="button" class="chip" data-cam="gazebo">Chòi nghỉ</button>
-      <button type="button" class="chip" data-cam="garden">Vườn rau</button>
       <button type="button" class="chip" data-cam="top">Mặt bằng 2D</button>
     </div>
 
@@ -76,7 +93,7 @@
     <div class="zone-tabs" role="tablist">
       <button type="button" class="zone-tab active" data-zone="court">1. Sân &amp; Ghế che</button>
       <button type="button" class="zone-tab" data-zone="gazebo">2. Chòi nghỉ</button>
-      <button type="button" class="zone-tab" data-zone="garden">3. Vườn &amp; Đơn vị</button>
+      <button type="button" class="zone-tab" data-zone="compound">3. Khuôn viên</button>
     </div>
 
     <div id="spec-list" class="spec-list"></div>
