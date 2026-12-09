@@ -31,12 +31,18 @@ export const SPEC = {
     roofHeight: 1.55,       // m (peak 4.43m)
     overhang: 0.65,         // m
   },
+  flowerGarden: {
+    width: 2.00,            // m (exact 2.0m flower strip between internal road and court)
+    centerX: -4.90,         // m (spans X in [-5.90, -3.90], between road -6.0m and court -3.73m)
+    northBedZ: [-9.50, -2.00],
+    southBedZ: [0.00, 3.40], // leaves 2.0m paved gap [-2.00, 0.00] aligned w/ West court gate!
+  },
   layout: {
     roadX: -8.2,
-    courtPos: [3.5, -4.2],  // Rotated along X: X spans [-5.65, +12.65], Z spans [-9.50, +1.10]
-    gazeboPos: [3.5, 5.9],  // Z spans [+3.40, +8.40] -> directly between USAPA court and Red-Roof HQ2
-    hq2Pos: [3.2, 20.2],    // Z spans [+11.45, +28.95] (Red-roof "Nhà đơn vị" 14.0 x 17.5m)
-    hq1Pos: [-20.2, -4.2],  // Grey-roof "Nhà đơn vị" (18.5 x 7.2m, long axis along X — court runs parallel!)
+    courtPos: [5.5, -4.2],  // Pushed inward +2.0m (from 3.5 -> 5.5): X spans [-3.65, +14.65], Z spans [-9.50, +1.10]
+    gazeboPos: [5.5, 5.9],  // Aligned w/ court center gate: Z spans [+3.40, +8.40]
+    hq2Pos: [3.8, 20.2],    // Red-roof "Nhà đơn vị" (14.0 x 17.5m)
+    hq1Pos: [-20.2, -4.2],  // Grey-roof "Nhà đơn vị" (18.5 x 7.2m, parallel to court)
   },
 };
 
@@ -80,8 +86,9 @@ export const ZONE_SPECS = {
     tag: 'HẠNG MỤC 03 · TỔNG MẶT BẰNG KHUÔN VIÊN ĐƠN VỊ',
     title: 'Khuôn Viên Mở & 02 Nhà Đơn Vị',
     rows: [
-      ['Hiện trạng giải phóng', 'Đã xoá bỏ vườn rau, lát đá quảng trường thoáng sạch'],
-      ['Đường trục nội bộ', 'Bê tông rộng 4.20m chạy dọc đầu hồi Tây sân'],
+      ['Hiện trạng giải phóng', 'Sân lùi vào 2.0m · Đệm vườn hoa 2.0m sát đường'],
+      ['Vườn hoa cảnh quan', 'Rộng 2.00m × dài 12.9m (cúc vàng, hồng, chuỗi ngọc)'],
+      ['Đường trục nội bộ', 'Bê tông rộng 4.20m chạy dọc trước vườn hoa'],
       ['Nhà đơn vị 1 (mái xám)', '18.5m × 7.2m (cùng phương trục dọc với sân Pick)'],
       ['Nhà đơn vị 2 (mái ngói đỏ)', '14.0m × 17.5m · Mái ngói đỏ 4 mái + sảnh đón'],
       ['Bó vỉa nội bộ', 'Sơn vạch đỏ - trắng chuẩn điều lệnh doanh trại'],
@@ -199,6 +206,17 @@ export function buildFpvObstacles(includeRoofCols = false) {
   [-1.05, -0.35, 0.35, 1.05].forEach((sx) => {
     [-0.86, 0.86].forEach((sz) => {
       boxes.push({ minX: GX + sx - 0.17, maxX: GX + sx + 0.17, minZ: GZ + sz - 0.17, maxZ: GZ + sz + 0.17 });
+    });
+  });
+
+  // 9. 2.0m-Wide Flower Garden Beds between Road & Court (leaving West Gate walkway Z in [-2.0, 0.0] open!)
+  const fg = SPEC.flowerGarden;
+  [fg.northBedZ, fg.southBedZ].forEach(([z1, z2]) => {
+    boxes.push({
+      minX: fg.centerX - fg.width / 2,
+      maxX: fg.centerX + fg.width / 2,
+      minZ: z1,
+      maxZ: z2,
     });
   });
 
@@ -688,6 +706,343 @@ function createCoveredPlayerBench(THREE, materials) {
   return benchGroup;
 }
 
+function makeCarbonPaddleTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 768;
+  const ctx = canvas.getContext('2d');
+
+  // T700 Raw Carbon 3K Twill Weave background
+  ctx.fillStyle = '#141922';
+  ctx.fillRect(0, 0, 512, 768);
+  for (let y = 0; y < 768; y += 8) {
+    for (let x = 0; x < 512; x += 8) {
+      const diag = ((x + y) / 8) % 2 === 0;
+      ctx.fillStyle = diag ? '#1e2633' : '#10151d';
+      ctx.fillRect(x, y, 7, 7);
+    }
+  }
+
+  // Subtle gold & volt pro tournament sweet-spot frame
+  ctx.strokeStyle = 'rgba(245, 196, 56, 0.72)';
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.roundRect(44, 52, 424, 590, 68);
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(204, 243, 0, 0.45)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(62, 70, 388, 554, 56);
+  ctx.stroke();
+
+  // Center Star & CẦU BÔN T700 PRO emblem
+  ctx.fillStyle = '#f5c438';
+  ctx.font = '900 72px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('★', 256, 280);
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '900 44px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('CẦU BÔN', 256, 350);
+
+  ctx.fillStyle = '#ccf300';
+  ctx.font = '800 26px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('CARBON T700 · 16MM', 256, 392);
+
+  return canvas;
+}
+
+// Build First-Person Player Hand & T700 Carbon Pickleball Paddle Rig attached to Camera
+function createFirstPersonPaddleRig(THREE) {
+  const rig = new THREE.Group();
+  const pivot = new THREE.Group(); // animated swing/bob pivot
+  rig.add(pivot);
+
+  // Rounded USAPA Elongated Paddle Shape (19.0cm wide x 27.0cm blade x 16mm core)
+  const w = 0.19;
+  const h = 0.265;
+  const r = 0.048;
+  const shape = new THREE.Shape();
+  shape.moveTo(-w / 2 + r, 0);
+  shape.lineTo(w / 2 - r, 0);
+  shape.quadraticCurveTo(w / 2, 0, w / 2, r);
+  shape.lineTo(w / 2, h - r);
+  shape.quadraticCurveTo(w / 2, h, w / 2 - r, h);
+  shape.lineTo(-w / 2 + r, h);
+  shape.quadraticCurveTo(-w / 2, h, -w / 2, h - r);
+  shape.lineTo(-w / 2, r);
+  shape.quadraticCurveTo(-w / 2, 0, -w / 2 + r, 0);
+
+  const bladeGeo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.016,
+    bevelEnabled: true,
+    bevelThickness: 0.003,
+    bevelSize: 0.003,
+    bevelSegments: 3,
+  });
+  // Normalize planar UVs [0..1] onto paddle face so carbon graphics center cleanly
+  const pos = bladeGeo.attributes.position;
+  const uv = bladeGeo.attributes.uv;
+  for (let i = 0; i < pos.count; i++) {
+    uv.setXY(i, (pos.getX(i) + w / 2) / w, pos.getY(i) / h);
+  }
+
+  const faceTex = new THREE.CanvasTexture(makeCarbonPaddleTexture());
+  faceTex.colorSpace = THREE.SRGBColorSpace;
+  const faceMat = new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.42, metalness: 0.15 });
+  const edgeGuardMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.32, metalness: 0.25 });
+
+  const paddleGroup = new THREE.Group();
+  const bladeMesh = new THREE.Mesh(bladeGeo, [faceMat, edgeGuardMat]);
+  bladeMesh.position.set(0, 0.135, -0.008);
+  paddleGroup.add(bladeMesh);
+
+  // Tapered Y-throat collar
+  const throat = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.036, 0.019, 0.035, 8),
+    edgeGuardMat
+  );
+  throat.scale.set(1.3, 1, 0.55);
+  throat.position.set(0, 0.125, 0);
+  paddleGroup.add(throat);
+
+  // Octagonal Perforated Leather Grip (13.5cm) + Spiral Overgrip Ribs + Gold Butt-Cap
+  const gripMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.65 });
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.0175, 0.0185, 0.135, 8), gripMat);
+  grip.position.set(0, 0.045, 0);
+  paddleGroup.add(grip);
+
+  const ribMat = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.5 });
+  for (let i = 0; i < 6; i++) {
+    const rib = new THREE.Mesh(new THREE.TorusGeometry(0.0185, 0.0022, 6, 12), ribMat);
+    rib.rotation.x = Math.PI / 2 + 0.18;
+    rib.position.set(0, -0.005 + i * 0.02, 0);
+    paddleGroup.add(rib);
+  }
+
+  const buttCap = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.02, 0.022, 0.014, 8),
+    new THREE.MeshStandardMaterial({ color: '#f5c438', metalness: 0.75, roughness: 0.25 })
+  );
+  buttCap.position.set(0, -0.024, 0);
+  paddleGroup.add(buttCap);
+
+  // Player Right Hand (skin-tone palm, 4 wrapped fingers, thumb braced on bevel) + Wrist Sweatband & Forearm
+  const skinMat = new THREE.MeshStandardMaterial({ color: '#d89a72', roughness: 0.62 });
+  const bandRedMat = new THREE.MeshStandardMaterial({ color: '#b91c1c', roughness: 0.75 });
+  const bandGoldMat = new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.6 });
+
+  const handGroup = new THREE.Group();
+  // Palm wrapping back/right of handle
+  const palm = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 10), skinMat);
+  palm.scale.set(0.85, 1.18, 0.95);
+  palm.position.set(0.014, 0.042, 0.012);
+  handGroup.add(palm);
+
+  // 4 curled fingers wrapping front/left of handle
+  [0.016, 0.034, 0.052, 0.069].forEach((fy, idx) => {
+    const finger = new THREE.Mesh(new THREE.CapsuleGeometry(0.0082, 0.028, 6, 8), skinMat);
+    finger.rotation.z = Math.PI / 2;
+    finger.rotation.y = 0.22;
+    finger.position.set(-0.008, fy, -0.016 + (idx % 2) * 0.002);
+    handGroup.add(finger);
+  });
+
+  // Thumb resting diagonally up the back grip bevel
+  const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.0095, 0.034, 6, 8), skinMat);
+  thumb.position.set(0.006, 0.078, 0.021);
+  thumb.rotation.z = 0.28;
+  thumb.rotation.x = -0.35;
+  handGroup.add(thumb);
+
+  // Sport Sweatband (red w/ gold stripe) + Forearm reaching from lower-right camera frame
+  const forearmPivot = new THREE.Group();
+  forearmPivot.position.set(0.018, 0.008, 0.022);
+  forearmPivot.rotation.set(0.78, -0.26, -0.32);
+
+  const sweatband = new THREE.Mesh(new THREE.CylinderGeometry(0.033, 0.035, 0.048, 14), bandRedMat);
+  sweatband.position.y = -0.02;
+  forearmPivot.add(sweatband);
+
+  const bandStripe = new THREE.Mesh(new THREE.CylinderGeometry(0.0342, 0.0345, 0.01, 14), bandGoldMat);
+  bandStripe.position.y = -0.02;
+  forearmPivot.add(bandStripe);
+
+  const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.041, 0.26, 14), skinMat);
+  forearm.position.y = -0.165;
+  forearmPivot.add(forearm);
+
+  handGroup.add(forearmPivot);
+  paddleGroup.add(handGroup);
+
+  // Angle paddle in natural athletic pickleball ready stance (tilted slightly forward & left)
+  paddleGroup.rotation.set(-0.24, 0.38, 0.24);
+  pivot.add(paddleGroup);
+
+  // Soft dedicated fill light on rig so carbon weave & hand stay readable even in night shadow
+  const rigLight = new THREE.PointLight('#fffbeb', 0.45, 1.4);
+  rigLight.position.set(-0.15, 0.22, 0.25);
+  rig.add(rigLight);
+
+  return { rig, pivot, paddleGroup };
+}
+
+// Build Rich 3D Multi-Petal Botanical Flower Bed (Roses, Marigolds, Cosmos, Salvia Spikes & Garden Bollards)
+function populateBotanicalFlowerBed(THREE, bed, fgWidth, bedLen, bollardLights, bollardBulbs) {
+  const stemMat = new THREE.MeshStandardMaterial({ color: '#166534', roughness: 0.75 });
+  const leafRichMat = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.65, side: THREE.DoubleSide });
+  const leafTropMat = new THREE.MeshStandardMaterial({ color: '#228b22', roughness: 0.58, side: THREE.DoubleSide });
+  const hedgeTrimMat = new THREE.MeshStandardMaterial({ color: '#3f7d20', roughness: 0.8 });
+  const stamenMat = new THREE.MeshStandardMaterial({ color: '#f59e0b', roughness: 0.4 });
+
+  const palettes = [
+    { petal: new THREE.MeshStandardMaterial({ color: '#e11d48', roughness: 0.42 }), core: stamenMat }, // Hồng nhung đỏ
+    { petal: new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.42 }), core: new THREE.MeshStandardMaterial({ color: '#b45309', roughness: 0.5 }) }, // Cúc đại đóa vàng
+    { petal: new THREE.MeshStandardMaterial({ color: '#f472b6', roughness: 0.42 }), core: stamenMat }, // Cánh bướm hồng phấn
+  ];
+  const salviaMat = new THREE.MeshStandardMaterial({ color: '#7c3aed', roughness: 0.48 });
+  const scarletSpikeMat = new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.45 });
+
+  // Shared geometries for fast 60fps rendering of hundreds of 3D petals & leaves
+  const petalGeo = new THREE.SphereGeometry(0.044, 8, 6);
+  petalGeo.scale(0.68, 0.22, 1.48);
+  const coreGeo = new THREE.SphereGeometry(0.032, 8, 6);
+  coreGeo.scale(1, 0.65, 1);
+  const leafGeo = new THREE.SphereGeometry(0.075, 7, 5);
+  leafGeo.scale(0.52, 0.14, 1.55);
+  const tropLeafGeo = new THREE.SphereGeometry(0.14, 8, 6);
+  tropLeafGeo.scale(0.42, 0.1, 1.9);
+  const stemGeo = new THREE.CylinderGeometry(0.008, 0.011, 0.24, 5);
+
+  // Sculpted organic boxwood border mounds along East & West rims
+  [-fgWidth / 2 + 0.23, fgWidth / 2 - 0.23].forEach((hx) => {
+    const countH = Math.max(4, Math.floor((bedLen - 0.3) / 0.34));
+    for (let i = 0; i < countH; i++) {
+      const hz = -((countH - 1) * 0.34) / 2 + i * 0.34;
+      const tuft = new THREE.Mesh(new THREE.DodecahedronGeometry(0.145, 1), hedgeTrimMat);
+      tuft.scale.set(0.95, 0.72, 1.08);
+      tuft.position.set(hx, 0.31, hz);
+      tuft.rotation.y = i * 0.7;
+      tuft.castShadow = true;
+      bed.add(tuft);
+    }
+  });
+
+  // Multi-petal 3D Rose / Daisy / Cosmos bushes along left & right inner lanes
+  const stepZ = 0.44;
+  const countZ = Math.max(3, Math.floor((bedLen - 0.65) / stepZ));
+  for (let i = 0; i < countZ; i++) {
+    const fz = -((countZ - 1) * stepZ) / 2 + i * stepZ;
+
+    [-0.42, 0.42].forEach((fx, sideIdx) => {
+      const pal = palettes[(i + sideIdx) % palettes.length];
+      const bush = new THREE.Group();
+      bush.position.set(fx + ((i % 2) - 0.5) * 0.06, 0.24, fz);
+
+      // Base leafy cushion + 4 angled elliptical leaves
+      for (let l = 0; l < 5; l++) {
+        const la = (l * Math.PI * 2) / 5 + i * 0.4;
+        const leaf = new THREE.Mesh(leafGeo, leafRichMat);
+        leaf.position.set(Math.cos(la) * 0.11, 0.09, Math.sin(la) * 0.11);
+        leaf.rotation.y = Math.atan2(Math.cos(la), Math.sin(la));
+        leaf.rotation.x = 0.38;
+        bush.add(leaf);
+      }
+
+      // 3 Stems crowned with 7-petal 3D blossoms tilted naturally
+      [
+        [0, 0.24, 0, 0.06, 0],
+        [-0.085, 0.20, 0.06, -0.18, 0.22],
+        [0.085, 0.21, -0.05, 0.2, -0.2],
+      ].forEach(([bx, by, bz, tiltX, tiltZ]) => {
+        const stem = new THREE.Mesh(stemGeo, stemMat);
+        stem.position.set(bx * 0.5, by * 0.5, bz * 0.5);
+        stem.rotation.set(tiltX * 0.5, 0, tiltZ * 0.5);
+        bush.add(stem);
+
+        const head = new THREE.Group();
+        head.position.set(bx, by, bz);
+        head.rotation.set(tiltX, i * 0.5, tiltZ);
+
+        const center = new THREE.Mesh(coreGeo, pal.core);
+        center.position.y = 0.012;
+        head.add(center);
+
+        const numPetals = 7;
+        for (let p = 0; p < numPetals; p++) {
+          const a = (p * Math.PI * 2) / numPetals;
+          const petal = new THREE.Mesh(petalGeo, pal.petal);
+          petal.position.set(Math.cos(a) * 0.048, 0.004, Math.sin(a) * 0.048);
+          petal.rotation.y = Math.atan2(Math.cos(a), Math.sin(a));
+          petal.rotation.x = -0.24;
+          head.add(petal);
+        }
+        bush.add(head);
+      });
+
+      bed.add(bush);
+    });
+
+    // Center Spine: Tall Ornamental Salvia / Canna Flower Spikes (every other step)
+    if (i % 2 === 0) {
+      const spikeCluster = new THREE.Group();
+      spikeCluster.position.set(0, 0.24, fz);
+
+      for (let tl = 0; tl < 4; tl++) {
+        const ta = (tl * Math.PI) / 2 + 0.4;
+        const tLeaf = new THREE.Mesh(tropLeafGeo, leafTropMat);
+        tLeaf.position.set(Math.cos(ta) * 0.14, 0.18, Math.sin(ta) * 0.14);
+        tLeaf.rotation.y = Math.atan2(Math.cos(ta), Math.sin(ta));
+        tLeaf.rotation.x = 0.45;
+        spikeCluster.add(tLeaf);
+      }
+
+      const spMat = (i / 2) % 2 === 0 ? scarletSpikeMat : salviaMat;
+      [[-0.04, 0.42], [0.05, 0.36]].forEach(([sx, sh]) => {
+        const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.013, sh, 5), stemMat);
+        stalk.position.set(sx, sh / 2, 0);
+        spikeCluster.add(stalk);
+
+        // Tiered floral florets along upper spike
+        for (let f = 0; f < 4; f++) {
+          const floret = new THREE.Mesh(new THREE.DodecahedronGeometry(0.042 - f * 0.006, 0), spMat);
+          floret.position.set(sx, sh - 0.02 + f * 0.048, 0);
+          spikeCluster.add(floret);
+        }
+      });
+
+      bed.add(spikeCluster);
+    }
+  }
+
+  // Low Architectural Bronze Solar Garden Bollard Lamps
+  const bollardBodyMat = new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.75, roughness: 0.3 });
+  const bollardZPositions = bedLen > 5 ? [-bedLen / 2 + 1.1, 0, bedLen / 2 - 1.1] : [-bedLen / 2 + 0.8, bedLen / 2 - 0.8];
+  bollardZPositions.forEach((lz) => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.038, 0.42, 10), bollardBodyMat);
+    post.position.set(0, 0.45, lz);
+    bed.add(post);
+
+    const bulb = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.045, 0.045, 0.09, 10),
+      new THREE.MeshBasicMaterial({ color: '#fef3c7' })
+    );
+    bulb.position.set(0, 0.68, lz);
+    bed.add(bulb);
+    bollardBulbs.push(bulb);
+
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.05, 12), bollardBodyMat);
+    cap.position.set(0, 0.74, lz);
+    bed.add(cap);
+
+    const gLight = new THREE.PointLight('#fbbf24', 0, 5.5, 1.6);
+    gLight.position.set(0, 0.68, lz);
+    bed.add(gLight);
+    bollardLights.push(gLight);
+  });
+}
+
 async function bootBrowser() {
   const THREE = await import('three');
   const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
@@ -747,10 +1102,56 @@ async function bootBrowser() {
   const camera = new THREE.PerspectiveCamera(
     getAspect() < 0.85 ? 50 : 42,
     getAspect(),
-    0.4,
+    0.08,
     340
   );
   camera.position.copy(adaptCameraPos(INIT_RAW_POS, INIT_TARGET));
+  scene.add(camera);
+
+  // First-Person Pickleball Player Paddle & Hand Rig + Live Hit Ball
+  const fpvRigData = createFirstPersonPaddleRig(THREE);
+  fpvRigData.rig.visible = false;
+  camera.add(fpvRigData.rig);
+
+  const liveBall = new THREE.Mesh(
+    new THREE.SphereGeometry(0.037, 14, 12),
+    new THREE.MeshStandardMaterial({ color: '#ccf300', emissive: '#4d7c0f', emissiveIntensity: 0.35, roughness: 0.35 })
+  );
+  liveBall.visible = false;
+  liveBall.castShadow = true;
+  scene.add(liveBall);
+  const ballState = { active: false, vel: new THREE.Vector3(), age: 0 };
+
+  let fpvSwingPhase = 0; // 0 = idle, >0 = active forehand swing
+  let fpvWalkBobTime = 0;
+  let fpvSwayX = 0;
+  let fpvSwayY = 0;
+
+  function updateFpvRigPlacement() {
+    const aspect = getAspect();
+    const zDist = -0.47;
+    const halfH = Math.abs(zDist) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const halfW = halfH * aspect;
+    // Responsive horizontal placement so paddle + hand stay 100% visible on portrait mobile & desktop!
+    const baseX = Math.min(0.24, Math.max(0.115, halfW * 0.56));
+    const baseY = -Math.min(0.23, halfH * 0.72);
+    fpvRigData.rig.position.set(baseX, baseY, zDist);
+  }
+  updateFpvRigPlacement();
+
+  function triggerPaddleSwing() {
+    if (!isFpv) return;
+    fpvSwingPhase = 0.001;
+    // Launch a live neon-volt Pickleball forward in camera's facing direction!
+    const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion).normalize();
+    liveBall.position.copy(camera.position).addScaledVector(dir, 0.55);
+    liveBall.position.y -= 0.14;
+    ballState.vel.copy(dir).multiplyScalar(13.5);
+    ballState.vel.y += 2.6;
+    ballState.active = true;
+    ballState.age = 0;
+    liveBall.visible = true;
+  }
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
@@ -815,11 +1216,16 @@ async function bootBrowser() {
       controls.enabled = false;
       camera.fov = getAspect() < 0.85 ? 68 : 60;
       camera.updateProjectionMatrix();
+      updateFpvRigPlacement();
+      fpvRigData.rig.visible = true;
       if (isMobileViewport()) document.getElementById('spec-drawer')?.classList.remove('open');
-      hintEl.innerHTML = '<strong>Góc nhìn thứ 1:</strong> Kéo màn hình để quay đầu 360° · Dùng phím <strong>WASD / Mũi tên</strong> để đi bộ';
+      hintEl.innerHTML = '<strong>Góc nhìn VĐV cầm vợt:</strong> Kéo để xoay 360° · <strong>WASD / Mũi tên</strong> đi bộ · <strong>Space / Vung vợt</strong> đánh bóng';
       jumpToFpvSpot(spotKey);
     } else {
       Object.keys(fpvMove).forEach((k) => { fpvMove[k] = false; });
+      fpvRigData.rig.visible = false;
+      liveBall.visible = false;
+      ballState.active = false;
       camera.rotation.order = 'XYZ';
       camera.fov = getAspect() < 0.85 ? 50 : 42;
       camera.updateProjectionMatrix();
@@ -910,13 +1316,62 @@ async function bootBrowser() {
   paveTex.colorSpace = THREE.SRGBColorSpace;
 
   const mainPlaza = new THREE.Mesh(
-    new THREE.BoxGeometry(20.6, 0.07, 23.6),
+    new THREE.BoxGeometry(22.8, 0.07, 23.6),
     new THREE.MeshStandardMaterial({ map: paveTex, roughness: 0.78, metalness: 0.04 })
   );
-  mainPlaza.position.set(4.2, -0.02, 0.6);
+  mainPlaza.position.set(5.3, -0.02, 0.6);
   mainPlaza.receiveShadow = true;
   mainPlaza.userData = { zone: 'compound' };
   scene.add(mainPlaza);
+
+  // === 1B. 2.0M-WIDE 3D BOTANICAL FLOWER GARDEN BETWEEN INTERNAL ROAD & PICKLEBALL COURT ===
+  const fg = SPEC.flowerGarden;
+  const flowerGroup = new THREE.Group();
+  const curbStoneMat = new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 0.62 });
+  const copingGraniteMat = new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.45, metalness: 0.12 });
+  const soilDarkMat = new THREE.MeshStandardMaterial({ color: '#2e1d12', roughness: 0.96 });
+  const gardenBollardLights = [];
+  const gardenBollardBulbs = [];
+
+  [fg.northBedZ, fg.southBedZ].forEach(([zMin, zMax]) => {
+    const bedLen = zMax - zMin;
+    const bedMidZ = (zMin + zMax) / 2;
+    const bed = new THREE.Group();
+    bed.position.set(fg.centerX, 0, bedMidZ);
+
+    // Two-tone granite base + ivory stone planter wall + granite coping rim (exact 2.00m wide)
+    const baseTrim = new THREE.Mesh(new THREE.BoxGeometry(fg.width + 0.06, 0.06, bedLen + 0.06), copingGraniteMat);
+    baseTrim.position.y = 0.03;
+    bed.add(baseTrim);
+
+    const planter = new THREE.Mesh(new THREE.BoxGeometry(fg.width - 0.04, 0.2, bedLen - 0.04), curbStoneMat);
+    planter.position.y = 0.14;
+    planter.castShadow = true;
+    planter.receiveShadow = true;
+    planter.userData = { zone: 'compound' };
+    bed.add(planter);
+
+    // Granite perimeter coping frame
+    [-(fg.width - 0.12) / 2, (fg.width - 0.12) / 2].forEach((rx) => {
+      const railL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.035, bedLen), copingGraniteMat);
+      railL.position.set(rx, 0.25, 0);
+      bed.add(railL);
+    });
+    [-(bedLen - 0.12) / 2, (bedLen - 0.12) / 2].forEach((rz) => {
+      const railW = new THREE.Mesh(new THREE.BoxGeometry(fg.width, 0.035, 0.14), copingGraniteMat);
+      railW.position.set(0, 0.25, rz);
+      bed.add(railW);
+    });
+
+    const soil = new THREE.Mesh(new THREE.BoxGeometry(fg.width - 0.24, 0.04, bedLen - 0.24), soilDarkMat);
+    soil.position.y = 0.23;
+    soil.userData = { zone: 'compound' };
+    bed.add(soil);
+
+    populateBotanicalFlowerBed(THREE, bed, fg.width, bedLen, gardenBollardLights, gardenBollardBulbs);
+    flowerGroup.add(bed);
+  });
+  scene.add(flowerGroup);
 
   const westYard = new THREE.Mesh(
     new THREE.BoxGeometry(14.5, 0.06, 19.5),
@@ -1487,6 +1942,16 @@ async function bootBrowser() {
     '#86efac'
   );
 
+  // 2.00m Flower Garden width dimension between Internal Road and Court
+  addDimensionLine(
+    THREE,
+    dimsGroup,
+    [fg.centerX - fg.width / 2, 0.32, -9.85],
+    [fg.centerX + fg.width / 2, 0.32, -9.85],
+    'Vườn hoa: 2.00m',
+    '#f472b6'
+  );
+
   const benchBadge = makeLabelSprite(THREE, '02 Ghế VĐV mái che (2.4m×0.78m)', 'rgba(12,18,27,0.94)', '#38bdf8', 0.62);
   benchBadge.position.set(COURT_X, 2.85, COURT_Z - benchX);
   dimsGroup.add(benchBadge);
@@ -1530,6 +1995,8 @@ async function bootBrowser() {
       sunLight.intensity = 0.08;
       courtSpots.forEach((s) => { s.intensity = 175; });
       gazeboLight.intensity = 32;
+      gardenBollardLights.forEach((gl) => { gl.intensity = 4.5; });
+      gardenBollardBulbs.forEach((gb) => { gb.material.color.set('#fde047'); });
       ledFaceMat.color.set('#fef9c3');
       lanternBulb.material.color.set('#fde047');
     } else {
@@ -1541,6 +2008,8 @@ async function bootBrowser() {
       sunLight.intensity = 2.2;
       courtSpots.forEach((s) => { s.intensity = 0; });
       gazeboLight.intensity = 0;
+      gardenBollardLights.forEach((gl) => { gl.intensity = 0; });
+      gardenBollardBulbs.forEach((gb) => { gb.material.color.set('#cbd5e1'); });
       ledFaceMat.color.set('#cbd5e1');
       lanternBulb.material.color.set('#f8fafc');
     }
@@ -1676,6 +2145,8 @@ async function bootBrowser() {
     auto360Btn.classList.toggle('active', fpvAuto360);
   };
 
+  document.getElementById('fpv-swing').onclick = () => triggerPaddleSwing();
+
   document.querySelectorAll('[data-move]').forEach((btn) => {
     const dir = btn.dataset.move;
     const start = (ev) => {
@@ -1701,6 +2172,11 @@ async function bootBrowser() {
   };
   window.addEventListener('keydown', (e) => {
     if (!isFpv || e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      triggerPaddleSwing();
+      return;
+    }
     const dir = KEY_MAP[e.code];
     if (dir) {
       e.preventDefault();
@@ -1737,6 +2213,8 @@ async function bootBrowser() {
     const sens = isMobileViewport() ? 0.0042 : 0.003;
     fpvYaw -= dx * sens;
     fpvPitch = Math.max(-1.05, Math.min(1.05, fpvPitch - dy * sens));
+    fpvSwayX = Math.max(-0.03, Math.min(0.03, fpvSwayX - dx * 0.00045));
+    fpvSwayY = Math.max(-0.025, Math.min(0.025, fpvSwayY + dy * 0.00045));
     syncFpvCameraRotation();
   });
 
@@ -1766,6 +2244,7 @@ async function bootBrowser() {
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
+    updateFpvRigPlacement();
     if (!isFpv && currentRawPreset) {
       camera.position.copy(adaptCameraPos(currentRawPreset.pos, currentRawPreset.target));
       controls.target.set(...currentRawPreset.target);
@@ -1784,12 +2263,15 @@ async function bootBrowser() {
       }
       const fwdAxis = (fpvMove.fwd ? 1 : 0) - (fpvMove.back ? 1 : 0);
       const sideAxis = (fpvMove.right ? 1 : 0) - (fpvMove.left ? 1 : 0);
-      if (fwdAxis !== 0 || sideAxis !== 0) {
+      const isWalking = fwdAxis !== 0 || sideAxis !== 0;
+
+      if (isWalking) {
+        fpvWalkBobTime += dt * 9.5;
         const len = Math.hypot(fwdAxis, sideAxis) || 1;
         const fNorm = fwdAxis / len;
         const sNorm = sideAxis / len;
         const totalDist = 5.0 * dt;
-        const subSteps = 3; // sub-step so fast frames never tunnel through 14cm fences/nets
+        const subSteps = 3;
         const sinY = Math.sin(fpvYaw);
         const cosY = Math.cos(fpvYaw);
         let curX = camera.position.x;
@@ -1800,7 +2282,60 @@ async function bootBrowser() {
           const nz = curZ + (-cosY * fNorm - sinY * sNorm) * step;
           [curX, curZ] = resolveFpvPosition(nx, nz, fpvObstacles);
         }
-        camera.position.set(curX, computeFpvEyeHeight(curX, curZ), curZ);
+        const headBob = Math.sin(fpvWalkBobTime) * 0.022;
+        camera.position.set(curX, computeFpvEyeHeight(curX, curZ) + headBob, curZ);
+      }
+
+      // Animate First-Person Paddle & Hand (idle breathing, walk stride bob, wrist sway, and forehand swing!)
+      const elapsed = clock.elapsedTime;
+      fpvSwayX *= 0.86;
+      fpvSwayY *= 0.86;
+      const idleX = Math.sin(elapsed * 1.9) * 0.004;
+      const idleY = Math.cos(elapsed * 2.3) * 0.005;
+      const walkX = isWalking ? Math.cos(fpvWalkBobTime * 0.5) * 0.014 : 0;
+      const walkY = isWalking ? Math.abs(Math.sin(fpvWalkBobTime * 0.5)) * -0.016 : 0;
+
+      let swingRotX = 0, swingRotY = 0, swingRotZ = 0, swingPosZ = 0, swingPosX = 0;
+      if (fpvSwingPhase > 0) {
+        fpvSwingPhase += dt * 3.8;
+        if (fpvSwingPhase >= 1) {
+          fpvSwingPhase = 0;
+        } else {
+          // Crisp forehand topspin drive curve: slight take-back -> whip across sweet-spot -> follow-through
+          const s = Math.sin(fpvSwingPhase * Math.PI);
+          const whip = Math.sin(fpvSwingPhase * Math.PI * 1.35);
+          swingPosZ = -s * 0.14;
+          swingPosX = -whip * 0.11;
+          swingRotX = -s * 0.55;
+          swingRotY = whip * 0.92;
+          swingRotZ = whip * 0.48;
+        }
+      }
+
+      fpvRigData.pivot.position.set(
+        idleX + walkX + fpvSwayX + swingPosX,
+        idleY + walkY + fpvSwayY,
+        swingPosZ
+      );
+      fpvRigData.pivot.rotation.set(swingRotX, swingRotY, swingRotZ);
+
+      // Update live hit Pickleball physics (gravity + court/ground bounce)
+      if (ballState.active) {
+        ballState.age += dt;
+        ballState.vel.y -= 9.8 * dt;
+        liveBall.position.addScaledVector(ballState.vel, dt);
+        const floorY = (Math.abs(liveBall.position.x - COURT_X) <= c.padLength / 2 &&
+          Math.abs(liveBall.position.z - COURT_Z) <= c.padWidth / 2) ? 0.15 : 0.04;
+        if (liveBall.position.y < floorY) {
+          liveBall.position.y = floorY;
+          ballState.vel.y = Math.abs(ballState.vel.y) * 0.72;
+          ballState.vel.x *= 0.88;
+          ballState.vel.z *= 0.88;
+        }
+        if (ballState.age > 4.5) {
+          ballState.active = false;
+          liveBall.visible = false;
+        }
       }
     } else {
       if (camTween) {
@@ -1827,10 +2362,15 @@ async function runNodeSelfCheck() {
   assert.equal(SPEC.garden, undefined, 'Garden removed from SPEC');
   assert.equal(ZONE_SPECS.garden, undefined, 'Garden tab removed from ZONE_SPECS');
 
-  // 2. Verify rotated court (padLength 18.30m along X, padWidth 10.60m along Z) clears Internal Road & Chòi Nghỉ
-  const courtWestX = courtPos[0] - c.padLength / 2;  // 3.5 - 9.15 = -5.65m
+  // 2. Verify court pushed inward +2.0m with exact 2.00m flower garden between road and court
+  const fg = SPEC.flowerGarden;
+  assert.equal(fg.width, 2.0, 'Flower garden must be exactly 2.00m wide');
   const roadEastEdge = roadX + 4.2 / 2;              // -8.2 + 2.1 = -6.10m
-  assert.ok(courtWestX > roadEastEdge, `Court West edge (${courtWestX}m) clears internal road (${roadEastEdge}m)`);
+  const fgWestEdge = fg.centerX - fg.width / 2;      // -5.90m
+  const fgEastEdge = fg.centerX + fg.width / 2;      // -3.90m
+  const courtWestX = courtPos[0] - c.padLength / 2;  // 5.5 - 9.15 = -3.65m
+  assert.ok(fgWestEdge > roadEastEdge, `Flower garden West (${fgWestEdge}m) > Road East (${roadEastEdge}m)`);
+  assert.ok(fgEastEdge < courtWestX - 0.08, `Flower garden East (${fgEastEdge}m) < Court West fence (${courtWestX - 0.08}m)`);
 
   const courtSouthZ = courtPos[1] + c.padWidth / 2;  // -4.2 + 5.30 = +1.10m
   const gazeboNorthZ = gazeboPos[1] - g.depth / 2;   // +5.9 - 2.50 = +3.40m
